@@ -1,156 +1,1295 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Qurrotul A'yuni | Personal Website</title>
+    <meta name="description" content="Official personal portfolio of Qurrotul A’yuni. Exploring education, technology, graphic design, creativity, and dreams.">
+
+    <meta name="author" content="Qurrotul A’yuni">
+
+    <title>Qurrotul A’yuni | Personal Portfolio</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="images/favicon.png" type="image/png">
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">AYU<span>.</span></div>
+<!-- ================= NAVBAR ================= -->
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#interests">Interests</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="header">
+    <nav class="navbar container">
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
+        <a href="#home" class="logo">
+            QURROTUL<span>.</span>
+        </a>
+
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="menu-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#dreams">Dreams</a></li>
+            <li><a href="#contact" class="nav-contact">Contact ↗</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<!-- ================= HOME / HERO ================= -->
+
+<main>
+
+<section class="hero section-padding" id="home">
+
+    <div class="hero-container container">
 
         <div class="hero-content">
 
-            <p class="subtitle">WELCOME TO MY PERSONAL WEBSITE</p>
+            <span class="eyebrow">
+                ✦ WELCOME TO MY PERSONAL WEBSITE
+            </span>
 
             <h1>
                 Hello, I'm
-                <span>Qurrotul A'yuni.</span>
+                <span>Qurrotul A’yuni!</span>
             </h1>
 
             <h2>
-                Creative Thinker.
-                Future Doctor.
-                Digital Entrepreneur.
+                Student. Creative Thinker.
+                Technology Enthusiast.
             </h2>
 
-            <p class="description">
-                Welcome to my personal space.
-                A place where creativity, knowledge,
-                technology, and dreams come together.
-            </p>
-
-            <a href="#about" class="btn">Explore My World ↗</a>
-
-        </div>
-
-        <div class="hero-image">
-            <div class="image-frame">
-                <img src="profile.jpg" alt="Profile Picture">
-            </div>
-        </div>
-
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section class="about" id="about">
-
-        <div class="section-title">
-            <p>GET TO KNOW ME</p>
-            <h2>About Me</h2>
-        </div>
-
-        <div class="about-content">
             <p>
-                Hello! My name is Qurrotul A'yuni.
-                I am someone who loves learning,
-                exploring new ideas, and developing
-                creative skills.
+                I'm a passionate student, aspiring creative
+                professional, and technology enthusiast who
+                believes that learning and creativity can
+                open endless possibilities.
             </p>
 
             <p>
-                I am interested in education, medicine,
-                technology, graphic design, and
-                digital entrepreneurship.
+                I enjoy exploring digital technology, website
+                development, graphic design, and creative
+                projects. I am always eager to learn new
+                things and transform ideas into meaningful
+                digital experiences.
             </p>
-        </div>
 
-    </section>
+            <div class="hero-buttons">
 
-    <!-- INTERESTS SECTION -->
-    <section class="interests" id="interests">
+                <a href="#about" class="btn btn-primary">
+                    Explore My World ↗
+                </a>
 
-        <div class="section-title">
-            <p>WHAT I LOVE</p>
-            <h2>My Interests</h2>
-        </div>
+                <a href="#portfolio" class="btn btn-outline">
+                    View My Portfolio
+                </a>
 
-        <div class="interest-container">
-
-            <div class="interest-card">
-                <span>01</span>
-                <h3>Education</h3>
-                <p>Learning new things and expanding knowledge.</p>
             </div>
 
-            <div class="interest-card">
-                <span>02</span>
-                <h3>Technology</h3>
-                <p>Exploring digital innovation and web development.</p>
-            </div>
+            <div class="hero-social">
 
-            <div class="interest-card">
-                <span>03</span>
-                <h3>Graphic Design</h3>
-                <p>Creating visual ideas through creativity.</p>
-            </div>
+                <span>FOLLOW MY JOURNEY</span>
 
-            <div class="interest-card">
-                <span>04</span>
-                <h3>Medicine</h3>
-                <p>A future dream in the world of healthcare.</p>
+                <a href="https://github.com/qurratula949-sys"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+                <a href="mailto:qurratula949@gmail.com">
+                    Email ↗
+                </a>
+
             </div>
 
         </div>
 
-    </section>
 
-    <!-- CONTACT SECTION -->
-    <section class="contact" id="contact">
+        <div class="hero-visual">
 
-        <div class="section-title">
-            <p>LET'S CONNECT</p>
-            <h2>Get In Touch</h2>
+            <div class="hero-decoration"></div>
+
+            <div class="profile-frame">
+
+                <img
+                    src="images/profile.jpg"
+                    alt="Qurrotul A’yuni Profile Photo"
+                >
+
+            </div>
+
+            <div class="floating-card">
+                <span class="floating-icon">✦</span>
+
+                <div>
+                    <strong>Dream Beyond Borders</strong>
+                    <small>Keep Learning, Keep Growing</small>
+                </div>
+            </div>
+
+            <div class="hero-circle"></div>
+
         </div>
 
-        <p>
-            Thank you for visiting my personal website.
-            Let's connect and share ideas!
+    </div>
+
+    <div class="hero-bottom container">
+        <span>BASED ON KNOWLEDGE & CREATIVITY</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ME ================= -->
+
+<section class="about section-padding" id="about">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">GET TO KNOW ME</span>
+
+            <h2>About <span>Me</span></h2>
+
+            <p>
+                A little introduction about who I am,
+                what I believe, and what I aspire to become.
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+            <div class="about-card about-main">
+
+                <span class="card-number">01 / INTRODUCTION</span>
+
+                <h3>Curiosity is the beginning of growth.</h3>
+
+                <p>
+                    Hello! My name is <strong>Qurrotul A’yuni</strong>,
+                    an ambitious student with a strong passion
+                    for education, technology, creativity,
+                    and personal development.
+                </p>
+
+                <p>
+                    I believe that every individual has the
+                    opportunity to create a meaningful future
+                    through knowledge, dedication, and
+                    continuous learning.
+                </p>
+
+                <p>
+                    My interests include technology, graphic
+                    design, website development, digital
+                    creativity, and science.
+                </p>
+
+            </div>
+
+
+            <div class="about-card philosophy-card">
+
+                <span class="card-number">MY PHILOSOPHY</span>
+
+                <div class="quote-mark">“</div>
+
+                <h3>
+                    Dream big, learn continuously,
+                    and create something meaningful
+                    for the world.
+                </h3>
+
+                <span class="quote-author">
+                    — Qurrotul A’yuni
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MY STORY -->
+
+        <div class="story-section">
+
+            <div class="story-heading">
+
+                <span class="eyebrow">BEHIND THE JOURNEY</span>
+
+                <h3>My Story</h3>
+
+            </div>
+
+            <div class="story-content">
+
+                <p>
+                    Every journey begins with a dream, and mine
+                    begins with a simple belief: education can
+                    open doors to a better future.
+                </p>
+
+                <p>
+                    I grew up with dreams that were sometimes
+                    bigger than my circumstances. However,
+                    I believe that limitations should never
+                    become a reason to stop learning or
+                    pursuing meaningful goals.
+                </p>
+
+                <p>
+                    Throughout my journey, I have learned
+                    that success is not always about how
+                    quickly we reach our destination, but
+                    about how much we grow along the way.
+                </p>
+
+                <p>
+                    I continue to explore different fields,
+                    from technology and digital design to
+                    science and education. Each experience
+                    teaches me something new and helps me
+                    discover my potential.
+                </p>
+
+                <p>
+                    This website is a small reflection of
+                    my journey, ideas, achievements, and
+                    aspirations.
+                </p>
+
+                <p class="story-highlight">
+                    I am still learning, still growing,
+                    and still working toward the future
+                    I believe in.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- EDUCATION -->
+
+        <div class="education-section">
+
+            <div class="section-heading left-heading">
+
+                <span class="eyebrow">MY LEARNING PATH</span>
+
+                <h2>My Education <span>Journey</span></h2>
+
+                <p>
+                    Every stage of learning shapes my
+                    knowledge, character, and ambitions.
+                </p>
+
+            </div>
+
+
+            <div class="education-card">
+
+                <div class="education-icon">✦</div>
+
+                <div class="education-info">
+
+                    <span class="education-label">
+                        CURRENT EDUCATION
+                    </span>
+
+                    <h3>Madrasah Aliyah Nurul Jadid</h3>
+
+                    <h4>Senior High School | Social Sciences (IPS)</h4>
+
+                    <p>
+                        Currently pursuing my education at
+                        Madrasah Aliyah Nurul Jadid.
+                    </p>
+
+                    <p>
+                        During this stage, I continue
+                        developing my academic abilities,
+                        critical thinking, communication
+                        skills, and creativity.
+                    </p>
+
+                    <p>
+                        I am also interested in exploring
+                        science, technology, and digital
+                        innovation beyond my school curriculum.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="education-bottom">
+
+                <div class="education-list">
+
+                    <h3>Academic Interests</h3>
+
+                    <ul>
+                        <li>Science and Medical Education</li>
+                        <li>Information Technology</li>
+                        <li>Website Development</li>
+                        <li>Graphic Design</li>
+                        <li>Digital Business</li>
+                        <li>Creative and Critical Thinking</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="education-list">
+
+                    <h3>Future Educational Goals</h3>
+
+                    <p>
+                        My biggest academic aspiration is to
+                        continue my education in the field
+                        of <strong>Medicine</strong>, with the
+                        hope of becoming a professional doctor.
+                    </p>
+
+                    <p>
+                        I also aspire to develop my knowledge
+                        in technology and build meaningful
+                        digital projects that can benefit others.
+                    </p>
+
+                    <p>
+                        Education is not merely about earning
+                        a degree, but about becoming someone
+                        who can make a positive difference.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VISION & GOALS -->
+
+        <div class="vision-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">LOOKING FORWARD</span>
+
+                <h2>My Vision <span>& Goals</span></h2>
+
+            </div>
+
+            <div class="vision-card">
+
+                <span class="card-number">MY VISION</span>
+
+                <h3>
+                    To become an educated, independent,
+                    creative, and impactful individual.
+                </h3>
+
+                <p>
+                    I want to contribute to society through
+                    knowledge, innovation, and dedication.
+                </p>
+
+            </div>
+
+
+            <div class="goals-grid">
+
+                <div class="goal-item">
+                    <span>01</span>
+                    <p>Pursue higher education in Medicine.</p>
+                </div>
+
+                <div class="goal-item">
+                    <span>02</span>
+                    <p>Develop strong technology and programming skills.</p>
+                </div>
+
+                <div class="goal-item">
+                    <span>03</span>
+                    <p>Build and grow my own digital business.</p>
+                </div>
+
+                <div class="goal-item">
+                    <span>04</span>
+                    <p>Continuously improve my knowledge and creativity.</p>
+                </div>
+
+                <div class="goal-item">
+                    <span>05</span>
+                    <p>Inspire others to pursue education and their dreams.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILLS ================= -->
+
+<section class="skills section-padding" id="skills">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">WHAT I CAN DO</span>
+
+            <h2>Skills & <span>Abilities</span></h2>
+
+            <p>
+                Exploring creativity, technology,
+                and personal development.
+            </p>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+
+                <div class="skill-icon">⌘</div>
+
+                <h3>Technical Skills</h3>
+
+                <ul>
+                    <li>HTML & CSS</li>
+                    <li>Canva Design</li>
+                    <li>Microsoft PowerPoint</li>
+                    <li>Microsoft Word</li>
+                    <li>CorelDRAW</li>
+                    <li>WordPress</li>
+                </ul>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">✧</div>
+
+                <h3>Creative Skills</h3>
+
+                <ul>
+                    <li>Graphic Design</li>
+                    <li>Creative Thinking</li>
+                    <li>Content Creation</li>
+                    <li>Presentation Design</li>
+                    <li>Digital Creativity</li>
+                </ul>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-icon">◇</div>
+
+                <h3>Personal Skills</h3>
+
+                <ul>
+                    <li>Communication</li>
+                    <li>Leadership</li>
+                    <li>Teamwork</li>
+                    <li>Problem Solving</li>
+                    <li>Time Management</li>
+                    <li>Critical Thinking</li>
+                    <li>Adaptability</li>
+                    <li>Self-Motivation</li>
+                </ul>
+
+            </div>
+
+
+            <div class="skill-card learning-card">
+
+                <div class="skill-icon">↗</div>
+
+                <h3>Currently Learning</h3>
+
+                <ul>
+                    <li>Advanced Web Development</li>
+                    <li>UI/UX Design</li>
+                    <li>Programming</li>
+                    <li>Digital Business Development</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <p class="skills-note">
+            Always learning. Always improving.
         </p>
 
-        <a href="mailto:your-email@gmail.com" class="btn">
-            Contact Me ↗
+    </div>
+
+</section>
+
+
+<!-- ================= PORTFOLIO ================= -->
+
+<section class="portfolio section-padding" id="portfolio">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">MY CREATIVE WORKS</span>
+
+            <h2>My <span>Portfolio</span></h2>
+
+            <p>
+                A collection of ideas, creativity,
+                and digital works.
+            </p>
+
+        </div>
+
+
+        <div class="portfolio-grid">
+
+            <article class="portfolio-card">
+
+                <div class="portfolio-image">
+
+                    <img
+                        src="images/portfolio-poster.jpg"
+                        alt="Graphic design poster"
+                        loading="lazy"
+                    >
+
+                    <span class="portfolio-tag">
+                        GRAPHIC DESIGN
+                    </span>
+
+                </div>
+
+                <div class="portfolio-info">
+
+                    <span>DESIGN PROJECT</span>
+
+                    <h3>Creative Poster Design</h3>
+
+                    <p>
+                        Exploring visual communication
+                        through typography, layout,
+                        and color composition.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="portfolio-card">
+
+                <div class="portfolio-image">
+
+                    <img
+                        src="images/portfolio-presentation.jpg"
+                        alt="Presentation design"
+                        loading="lazy"
+                    >
+
+                    <span class="portfolio-tag">
+                        PRESENTATION
+                    </span>
+
+                </div>
+
+                <div class="portfolio-info">
+
+                    <span>DIGITAL CREATION</span>
+
+                    <h3>Presentation Design</h3>
+
+                    <p>
+                        Creating structured, aesthetic,
+                        and engaging presentation materials.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="portfolio-card">
+
+                <div class="portfolio-image">
+
+                    <img
+                        src="images/portfolio-web.jpg"
+                        alt="Website design project"
+                        loading="lazy"
+                    >
+
+                    <span class="portfolio-tag">
+                        WEB DEVELOPMENT
+                    </span>
+
+                </div>
+
+                <div class="portfolio-info">
+
+                    <span>WEB PROJECT</span>
+
+                    <h3>Personal Website Design</h3>
+
+                    <p>
+                        Building digital experiences
+                        using HTML and CSS.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="portfolio-card">
+
+                <div class="portfolio-image">
+
+                    <img
+                        src="images/portfolio-document.jpg"
+                        alt="Creative document design"
+                        loading="lazy"
+                    >
+
+                    <span class="portfolio-tag">
+                        DOCUMENT DESIGN
+                    </span>
+
+                </div>
+
+                <div class="portfolio-info">
+
+                    <span>CREATIVE WORK</span>
+
+                    <h3>Academic Document Design</h3>
+
+                    <p>
+                        Designing organized and visually
+                        appealing academic documents.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <p class="portfolio-note">
+            More creative works coming soon.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section class="projects section-padding" id="projects">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">IDEAS INTO REALITY</span>
+
+            <h2>My <span>Projects</span></h2>
+
+            <p>
+                Personal initiatives and creative
+                projects that I am developing.
+            </p>
+
+        </div>
+
+
+        <div class="projects-grid">
+
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">01</span>
+                    <span class="project-status">MY BUSINESS IDEA</span>
+                </div>
+
+                <div class="project-icon">✦</div>
+
+                <h3>AYU DIGITAL</h3>
+
+                <p>
+                    A personal digital initiative focused
+                    on creative digital services,
+                    website development, presentations,
+                    and visual design.
+                </p>
+
+                <span class="project-category">
+                    DIGITAL BUSINESS
+                </span>
+
+            </article>
+
+
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">02</span>
+                    <span class="project-status">WEB PROJECT</span>
+                </div>
+
+                <div class="project-icon">⌘</div>
+
+                <h3>SEMESTA WEB</h3>
+
+                <p>
+                    A website project with the vision
+                    of connecting science, creativity,
+                    and technology through digital
+                    experiences.
+                </p>
+
+                <span class="project-category">
+                    WEB DEVELOPMENT
+                </span>
+
+            </article>
+
+
+            <article class="project-card">
+
+                <div class="project-top">
+                    <span class="project-number">03</span>
+                    <span class="project-status">FOOD BUSINESS</span>
+                </div>
+
+                <div class="project-icon">♡</div>
+
+                <h3>OPPA RISOL</h3>
+
+                <p>
+                    A creative food business project
+                    featuring delicious risol products
+                    with a modern Korean-inspired
+                    brand identity.
+                </p>
+
+                <span class="project-category">
+                    ENTREPRENEURSHIP
+                </span>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ACHIEVEMENTS ================= -->
+
+<section class="achievements section-padding" id="achievements">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">MILESTONES & EXPERIENCES</span>
+
+            <h2>Achievements & <span>Experiences</span></h2>
+
+            <p>
+                Every achievement is a step forward,
+                and every experience is an opportunity to grow.
+            </p>
+
+        </div>
+
+
+        <div class="achievement-layout">
+
+            <div class="achievement-column">
+
+                <h3 class="column-title">
+                    <span>✦</span> My Achievements
+                </h3>
+
+
+                <div class="achievement-item">
+
+                    <span class="achievement-number">01</span>
+
+                    <div>
+                        <h4>Harapan II – Madura Regional PAI Competition</h4>
+
+                        <p>
+                            Received second honorable mention
+                            in the Islamic Religious Education
+                            competition at the Madura regional level.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="achievement-item">
+
+                    <span class="achievement-number">02</span>
+
+                    <div>
+                        <h4>National Science Olympiad (OSN)</h4>
+
+                        <p>
+                            Participated in academic competitions
+                            to develop analytical thinking
+                            and problem-solving skills.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="achievement-item">
+
+                    <span class="achievement-number">03</span>
+
+                    <div>
+                        <h4>District-Level Competition</h4>
+
+                        <p>
+                            Gained valuable experience through
+                            academic competitions at the
+                            district level.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="achievement-item">
+
+                    <span class="achievement-number">04</span>
+
+                    <div>
+                        <h4>Academic Excellence</h4>
+
+                        <p>
+                            Maintained strong academic
+                            performance and demonstrated
+                            dedication to learning.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="experience-column">
+
+                <h3 class="column-title">
+                    <span>◇</span> My Experiences
+                </h3>
+
+
+                <div class="experience-item">
+
+                    <h4>Student Organization (OSIS)</h4>
+
+                    <p>
+                        Involved in student organization
+                        activities, leadership, teamwork,
+                        and school programs.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-item">
+
+                    <h4>Academic Competitions</h4>
+
+                    <p>
+                        Participated in various competitions
+                        to improve knowledge, confidence,
+                        and critical thinking.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-item">
+
+                    <h4>Graphic Design & Digital Creativity</h4>
+
+                    <p>
+                        Exploring Canva, CorelDRAW,
+                        graphic design, and digital projects.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-item">
+
+                    <h4>Web Development</h4>
+
+                    <p>
+                        Learning HTML and CSS while
+                        developing personal website projects.
+                    </p>
+
+                </div>
+
+
+                <div class="experience-item">
+
+                    <h4>Public Speaking & Communication</h4>
+
+                    <p>
+                        Developing communication,
+                        presentation, and leadership skills
+                        through school activities.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="achievement-quote">
+
+            <p>
+                "Every achievement is a step forward,
+                and every experience is an opportunity to grow."
+            </p>
+
+            <span>— Qurrotul A’yuni</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MEDICAL JOURNEY ================= -->
+
+<section class="journey-section section-padding" id="dreams">
+
+    <div class="journey-container container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                MY DREAM, MY DESTINATION
+            </span>
+
+            <h2>
+                My Journey to
+                <span>Becoming a Doctor</span>
+            </h2>
+
+            <p>
+                Every great journey begins with a dream.
+                This is the story of my determination,
+                struggles, and hope to become a doctor.
+            </p>
+
+        </div>
+
+
+        <div class="journey-content">
+
+            <article class="journey-item">
+
+                <span class="journey-number">01</span>
+
+                <div class="journey-text">
+
+                    <h3>The Beginning of a Dream</h3>
+
+                    <span>MY SCHOOL JOURNEY</span>
+
+                    <p>
+                        My journey begins as a student
+                        with a big dream. Coming from
+                        a humble background, I believe
+                        that education is the key to
+                        creating a better future.
+                        I dream of becoming a doctor
+                        and helping people through
+                        knowledge, compassion, and dedication.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="journey-item">
+
+                <span class="journey-number">02</span>
+
+                <div class="journey-text">
+
+                    <h3>Learning Beyond Limits</h3>
+
+                    <span>BUILDING MY FOUNDATION</span>
+
+                    <p>
+                        I understand that the road to
+                        medical school requires hard work
+                        and continuous learning.
+                        I am committed to improving my
+                        knowledge, strengthening my
+                        academic skills, and preparing
+                        myself for future challenges.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="journey-item">
+
+                <span class="journey-number">03</span>
+
+                <div class="journey-text">
+
+                    <h3>Entering Medical School</h3>
+
+                    <span>A NEW CHAPTER</span>
+
+                    <p>
+                        One of my biggest goals is to
+                        enter medical school, hopefully
+                        with the support of a scholarship.
+                        I want to learn, grow, and develop
+                        the skills needed to become a
+                        responsible and dedicated doctor.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="journey-item">
+
+                <span class="journey-number">04</span>
+
+                <div class="journey-text">
+
+                    <h3>Becoming a Cardiologist</h3>
+
+                    <span>MY FUTURE ASPIRATION</span>
+
+                    <p>
+                        My ultimate ambition is to become
+                        a cardiologist. I want to understand
+                        the human heart, help patients,
+                        and contribute to the world of
+                        medicine.
+                    </p>
+
+                    <p>
+                        For me, being a doctor is not only
+                        about a title, but also about making
+                        a meaningful difference.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="journey-quote">
+
+            <h3>
+                "Dream big, work hard,
+                and never stop believing."
+            </h3>
+
+            <p>
+                My future is built by the choices I make today.
+            </p>
+
+            <span>— Qurrotul A’yuni</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact section-padding" id="contact">
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <span class="eyebrow">
+                LET'S CONNECT
+            </span>
+
+            <h2>
+                Let's Create Something
+                <span>Meaningful.</span>
+            </h2>
+
+            <p>
+                Thank you for visiting my personal website.
+                I am always open to learning, sharing ideas,
+                and connecting with creative people.
+            </p>
+
+            <a href="mailto:qurratula949@gmail.com"
+               class="btn btn-primary">
+                Send Me an Email ↗
+            </a>
+
+            <div class="contact-details">
+
+                <div class="contact-item">
+
+                    <span class="contact-symbol">@</span>
+
+                    <div>
+                        <small>EMAIL ADDRESS</small>
+
+                        <a href="mailto:qurratula949@gmail.com">
+                            qurratula949@gmail.com
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <span class="contact-symbol">⌘</span>
+
+                    <div>
+                        <small>GITHUB</small>
+
+                        <a href="https://github.com/qurratula949-sys"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            github.com/qurratula949-sys ↗
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container container">
+
+        <div class="footer-brand">
+
+            <a href="#home" class="logo">
+                QURROTUL<span>.</span>
+            </a>
+
+            <p>
+                Dream Beyond Borders.
+                Learn Beyond Limits.
+            </p>
+
+        </div>
+
+
+        <div class="footer-navigation">
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom container">
+
+        <p>
+            © 2026 Qurrotul A’yuni.
+            All Rights Reserved.
+        </p>
+
+        <a href="#home">
+            BACK TO TOP ↑
         </a>
 
-    </section>
+    </div>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 Qurrotul A'yuni. All Rights Reserved.</p>
-        <p>Designed with creativity and passion.</p>
-    </footer>
+</footer>
 
 </body>
 </html>
