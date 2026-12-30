@@ -893,6 +893,71 @@ backTop.addEventListener("click", () => {
   });
 });
 </script>
+<!-- MOLSUM MUSIC PLAYER -->
+<div class="molsum-music">
+  <button id="molsumMusicBtn" type="button">
+    <span id="molsumMusicIcon">▶</span>
+    <span id="molsumMusicText">Play Dynamite</span>
+  </button>
+</div>
 
+<div id="molsum-youtube-player"></div>
+
+<script>
+  let molsumPlayer;
+  let molsumPlaying = false;
+  let molsumReady = false;
+
+  function onYouTubeIframeAPIReady() {
+    molsumPlayer = new YT.Player("molsum-youtube-player", {
+      height: "200",
+      width: "200",
+      videoId: "gdZLi9oWNZg",
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        playsinline: 1,
+        rel: 0
+      },
+      events: {
+        onReady: function () {
+          molsumReady = true;
+        },
+        onStateChange: function (event) {
+          const icon = document.getElementById("molsumMusicIcon");
+          const text = document.getElementById("molsumMusicText");
+
+          if (event.data === YT.PlayerState.PLAYING) {
+            molsumPlaying = true;
+            icon.textContent = "Ⅱ";
+            text.textContent = "Pause Music";
+          } else if (
+            event.data === YT.PlayerState.PAUSED ||
+            event.data === YT.PlayerState.ENDED
+          ) {
+            molsumPlaying = false;
+            icon.textContent = "▶";
+            text.textContent = "Play Dynamite";
+          }
+        }
+      }
+    });
+  }
+
+  document.getElementById("molsumMusicBtn")
+    .addEventListener("click", function () {
+      if (!molsumReady) return;
+
+      if (molsumPlaying) {
+        molsumPlayer.pauseVideo();
+      } else {
+        molsumPlayer.playVideo();
+      }
+    });
+
+  const molsumYTScript = document.createElement("script");
+  molsumYTScript.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(molsumYTScript);
+</script>
 </body>
 </html>
