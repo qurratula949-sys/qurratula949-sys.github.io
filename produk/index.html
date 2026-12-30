@@ -1,209 +1,366 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore MOLSUM Mozzarella Dimsum, a creative food innovation project by YUNAAA.">
 
-  <title>MOLSUM — Featured Project | YUNAAA</title>
+  <meta name="description" content="Discover MOLSUM Mozzarella Dimsum, a creative food innovation project featured in the YUNAAA portfolio.">
+
+  <meta name="theme-color" content="#25252D">
+
+  <title>MOLSUM — A Taste of Creativity | YUNAAA</title>
 
   <link rel="stylesheet" href="produk.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 </head>
 
 <body>
+
+  <!-- PAGE PROGRESS -->
+  <div class="page-progress" id="pageProgress"></div>
 
   <!-- NAVIGATION -->
   <header class="navbar">
     <a href="/" class="logo">YUNAAA<span>.</span></a>
 
-    <nav>
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
       <a href="/">Home</a>
       <a href="/#about">About</a>
       <a href="/#journey">Journey</a>
+      <a href="#project">Project</a>
       <a href="/#contact">Contact</a>
     </nav>
 
     <a href="https://molsum-pamekasan.netlify.app/"
        target="_blank"
        rel="noopener noreferrer"
-       class="nav-button">
-      Visit MOLSUM ↗
+       class="nav-cta">
+      Visit MOLSUM <span>↗</span>
     </a>
   </header>
 
 
-  <!-- HERO -->
   <main>
 
+    <!-- HERO -->
     <section class="hero">
-      <div class="hero-top">
-        <span>PORTFOLIO / SELECTED WORK</span>
-        <span>2026 — CREATIVE PROJECT</span>
+
+      <div class="hero-decoration decoration-one"></div>
+      <div class="hero-decoration decoration-two"></div>
+
+      <div class="hero-topline">
+        <span>PORTFOLIO / SELECTED PROJECT</span>
+        <span>2026 — FOOD INNOVATION</span>
       </div>
 
-      <div class="hero-content">
-        <p class="eyebrow">A CREATIVE FOOD INNOVATION</p>
-
-        <h1>
-          A Taste of
-          <span>Creativity.</span>
-        </h1>
-
-        <p class="hero-description">
-          Turning simple ideas into meaningful experiences
-          through creativity, collaboration, and innovation.
-        </p>
-      </div>
-
-      <div class="hero-bottom">
-        <span>FEATURED PROJECT 01</span>
-        <span>SCROLL TO EXPLORE ↓</span>
-      </div>
-    </section>
-
-
-    <!-- PRODUCT SHOWCASE -->
-    <section class="product-section">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">INTRODUCING</p>
-          <h2>MOLSUM<span>.</span></h2>
-        </div>
-
-        <p class="section-note">
-          Soft texture. Rich flavor. Melting experience.
-        </p>
-      </div>
-
-      <div class="product-showcase">
-
-        <div class="product-image">
-          <img
-            src="images/molsum.png"
-            alt="MOLSUM mozzarella dimsum"
-          >
-
-          <div class="image-overlay">
-            <span>THE SIGNATURE EXPERIENCE</span>
-            <span>EST. 2026</span>
-          </div>
-        </div>
-
-        <div class="floating-note">
-          SOFT<br>
-          <span>& MELTY.</span>
-        </div>
-
-      </div>
-
-      <div class="product-description">
-
-        <div class="description-title">
-          <span>01 / THE CONCEPT</span>
-          <h3>More Than<br>Just Dimsum.</h3>
-        </div>
-
-        <div class="description-text">
-          <p>
-            Meet MOLSUM — a creative culinary project that
-            brings together soft, savory dimsum and rich,
-            melted mozzarella cheese.
+      <div class="hero-main">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            A CREATIVE CULINARY STORY
           </p>
 
-          <p>
-            Developed through teamwork and entrepreneurial
-            exploration, MOLSUM represents the process of
-            transforming an idea into a distinctive product.
+          <h1>
+            A Taste of
+            <span>Creativity.</span>
+          </h1>
+
+          <p class="hero-description">
+            An idea transformed into an experience.
+            Discover the story behind a creative food
+            innovation built through passion and teamwork.
           </p>
 
-          <a
-            href="https://molsum-pamekasan.netlify.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="primary-button"
-          >
-            EXPLORE THE PROJECT <span>↗</span>
+          <a href="#project" class="hero-link">
+            DISCOVER THE PROJECT <span>↓</span>
           </a>
         </div>
 
+        <div class="hero-side reveal">
+          <div class="hero-side-number">01</div>
+          <div class="hero-side-line"></div>
+          <p>IDEAS<br>INTO<br>REALITY.</p>
+        </div>
       </div>
+
+      <div class="hero-bottomline">
+        <span>CREATIVITY / COLLABORATION / INNOVATION</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+
+    </section>
+
+
+    <!-- PROJECT INTRO -->
+    <section class="intro-section" id="project">
+
+      <div class="section-label reveal">
+        <span>01</span>
+        <span>THE PROJECT</span>
+      </div>
+
+      <div class="intro-grid">
+
+        <div class="intro-heading reveal">
+          <p class="eyebrow">INTRODUCING</p>
+          <h2>MOLSUM<span>.</span></h2>
+          <p class="intro-subtitle">
+            Mozzarella Dimsum
+          </p>
+        </div>
+
+        <div class="intro-description reveal">
+          <p class="large-copy">
+            More than a food product.
+            <em>A little idea with a creative story.</em>
+          </p>
+
+          <p>
+            MOLSUM is a creative culinary project that
+            combines soft, savory dimsum with the rich,
+            melted taste of mozzarella cheese.
+          </p>
+
+          <p>
+            It represents an opportunity to explore
+            product development, creative thinking,
+            and teamwork in a meaningful way.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PRODUCT FEATURE -->
+    <section class="feature-section">
+
+      <div class="feature-top">
+        <div>
+          <p class="eyebrow">THE SIGNATURE PRODUCT</p>
+          <h2>Soft texture.<br><em>Melting moments.</em></h2>
+        </div>
+
+        <span class="feature-index">M / 2026</span>
+      </div>
+
+      <div class="feature-image-wrap reveal">
+
+        <img
+          src="../images/molsum.png"
+          alt="MOLSUM mozzarella dimsum product"
+          class="feature-image"
+          loading="lazy"
+        >
+
+        <div class="image-shade"></div>
+
+        <div class="image-caption">
+          <span>MOLSUM MOZARELLA DIMSUM</span>
+          <span>THE SIGNATURE EXPERIENCE</span>
+        </div>
+
+        <div class="image-stamp">
+          <span>MADE WITH</span>
+          <strong>CREATIVITY</strong>
+          <span>AND TEAMWORK</span>
+        </div>
+
+      </div>
+
+      <div class="feature-bottom">
+        <p>
+          A creative combination of familiar flavors
+          and a distinctive product concept.
+        </p>
+
+        <a href="https://molsum-pamekasan.netlify.app/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="text-link">
+          EXPLORE MOLSUM WEBSITE <span>↗</span>
+        </a>
+      </div>
+
+    </section>
+
+
+    <!-- HIGHLIGHTS -->
+    <section class="highlights-section">
+
+      <div class="section-label reveal">
+        <span>02</span>
+        <span>WHAT MAKES IT SPECIAL</span>
+      </div>
+
+      <div class="highlights-heading reveal">
+        <h2>Built on ideas.<br><em>Driven by creativity.</em></h2>
+        <p>
+          Every project is an opportunity to learn,
+          experiment, and create something meaningful.
+        </p>
+      </div>
+
+      <div class="highlights-grid">
+
+        <article class="highlight-card reveal">
+          <div class="highlight-top">
+            <span>01 / CONCEPT</span>
+            <span class="highlight-symbol">✳</span>
+          </div>
+
+          <h3>Creative<br>Innovation</h3>
+
+          <p>
+            Exploring a distinctive food concept
+            through a creative combination of flavors
+            and product ideas.
+          </p>
+
+          <div class="card-bottom">IDEAS THAT INSPIRE</div>
+        </article>
+
+        <article class="highlight-card highlight-featured reveal">
+          <div class="highlight-top">
+            <span>02 / PROCESS</span>
+            <span class="highlight-symbol">◈</span>
+          </div>
+
+          <h3>Meaningful<br>Collaboration</h3>
+
+          <p>
+            Working together, sharing responsibilities,
+            and turning different ideas into one
+            collective vision.
+          </p>
+
+          <div class="card-bottom">GROWING TOGETHER</div>
+        </article>
+
+        <article class="highlight-card reveal">
+          <div class="highlight-top">
+            <span>03 / EXPERIENCE</span>
+            <span class="highlight-symbol">↗</span>
+          </div>
+
+          <h3>Business<br>Exploration</h3>
+
+          <p>
+            Learning to develop a product, present
+            its identity, and introduce it to
+            a wider audience.
+          </p>
+
+          <div class="card-bottom">LEARNING BY DOING</div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- STORY -->
+    <section class="story-section">
+
+      <div class="story-left reveal">
+        <p class="eyebrow">BEHIND THE IDEA</p>
+        <h2>From a simple idea to <em>something real.</em></h2>
+      </div>
+
+      <div class="story-right reveal">
+        <div class="story-line">
+          <span class="story-dot"></span>
+          <div>
+            <span class="story-step">THE BEGINNING</span>
+            <h3>An Idea Takes Shape</h3>
+            <p>
+              Every project begins with curiosity
+              and the courage to explore a new idea.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-line">
+          <span class="story-dot"></span>
+          <div>
+            <span class="story-step">THE DEVELOPMENT</span>
+            <h3>Creating Together</h3>
+            <p>
+              Ideas become more meaningful through
+              discussion, creativity, and collaboration.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-line">
+          <span class="story-dot"></span>
+          <div>
+            <span class="story-step">THE EXPERIENCE</span>
+            <h3>Learning Beyond the Product</h3>
+            <p>
+              The experience is not only about
+              creating a product, but also about
+              learning through the process.
+            </p>
+          </div>
+        </div>
+      </div>
+
     </section>
 
 
     <!-- PROJECT DETAILS -->
     <section class="details-section">
 
-      <div class="details-heading">
-        <p class="eyebrow">BEHIND THE PROJECT</p>
-        <h2>Every idea has<br>a <span>story.</span></h2>
+      <div class="section-label reveal">
+        <span>03</span>
+        <span>PROJECT DETAILS</span>
       </div>
 
-      <div class="details-grid">
-
-        <article class="detail-card">
-          <span class="card-number">01</span>
-          <div class="card-icon">✦</div>
-          <h3>Innovation</h3>
-          <p>
-            Combining familiar flavors with a creative
-            mozzarella-filled dimsum concept.
-          </p>
-        </article>
-
-        <article class="detail-card">
-          <span class="card-number">02</span>
-          <div class="card-icon">◈</div>
-          <h3>Collaboration</h3>
-          <p>
-            Building ideas together through communication,
-            shared responsibility, and teamwork.
-          </p>
-        </article>
-
-        <article class="detail-card">
-          <span class="card-number">03</span>
-          <div class="card-icon">↗</div>
-          <h3>Entrepreneurship</h3>
-          <p>
-            Learning how to develop, present, and introduce
-            a creative product to an audience.
-          </p>
-        </article>
-
+      <div class="details-heading reveal">
+        <p class="eyebrow">A CLOSER LOOK</p>
+        <h2>The details<br><em>behind MOLSUM.</em></h2>
       </div>
-    </section>
 
+      <div class="details-table">
 
-    <!-- PROJECT INFORMATION -->
-    <section class="project-info">
-
-      <p class="eyebrow">PROJECT INFORMATION</p>
-
-      <div class="info-list">
-        <div class="info-row">
+        <div class="detail-row">
           <span>PROJECT NAME</span>
           <strong>MOLSUM Mozzarella Dimsum</strong>
         </div>
 
-        <div class="info-row">
-          <span>PROJECT CATEGORY</span>
+        <div class="detail-row">
+          <span>CATEGORY</span>
           <strong>Food Innovation & Creative Business</strong>
         </div>
 
-        <div class="info-row">
+        <div class="detail-row">
           <span>YEAR</span>
           <strong>2026</strong>
         </div>
 
-        <div class="info-row">
-          <span>PROJECT ROLE</span>
-          <strong>Team Collaboration</strong>
+        <div class="detail-row">
+          <span>COLLABORATION</span>
+          <strong>Group 5</strong>
         </div>
+
+        <div class="detail-row">
+          <span>CORE VALUES</span>
+          <strong>Creativity / Teamwork / Learning</strong>
+        </div>
+
       </div>
 
     </section>
@@ -211,21 +368,31 @@
 
     <!-- FINAL CTA -->
     <section class="closing-section">
-      <p class="eyebrow">DISCOVER THE EXPERIENCE</p>
 
-      <h2>
-        Creativity is<br>
-        <span>made to be shared.</span>
-      </h2>
+      <div class="closing-orbit orbit-one"></div>
+      <div class="closing-orbit orbit-two"></div>
 
-      <a
-        href="https://molsum-pamekasan.netlify.app/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="closing-button"
-      >
-        VISIT MOLSUM WEBSITE ↗
-      </a>
+      <div class="closing-content reveal">
+        <p class="eyebrow">THE STORY CONTINUES</p>
+
+        <h2>
+          Great ideas<br>
+          <em>deserve to be shared.</em>
+        </h2>
+
+        <p>
+          Discover the world of MOLSUM and
+          explore the project in more detail.
+        </p>
+
+        <a href="https://molsum-pamekasan.netlify.app/"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="closing-button">
+          VISIT MOLSUM WEBSITE <span>↗</span>
+        </a>
+      </div>
+
     </section>
 
   </main>
@@ -233,12 +400,88 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <a href="/" class="logo">YUNAAA<span>.</span></a>
 
-    <p>Designed with creativity and purpose.</p>
+    <div class="footer-top">
+      <a href="/" class="logo">YUNAAA<span>.</span></a>
 
-    <span>© 2026 YUNAAA. All Rights Reserved.</span>
+      <a href="#" class="back-top" id="backTop">
+        BACK TO TOP ↑
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 YUNAAA. ALL RIGHTS RESERVED.</span>
+      <span>DESIGNED WITH CREATIVITY & PURPOSE.</span>
+      <a href="/">BACK TO HOMEPAGE ↗</a>
+    </div>
+
   </footer>
+
+
+  <!-- INTERACTIONS -->
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Scroll progress
+    const progress = document.getElementById("pageProgress");
+
+    window.addEventListener("scroll", () => {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const percentage = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+      progress.style.width = percentage + "%";
+    });
+
+    // Reveal animation
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    // Back to top
+    document.getElementById("backTop").addEventListener("click", event => {
+      event.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  </script>
 
 </body>
 </html>
