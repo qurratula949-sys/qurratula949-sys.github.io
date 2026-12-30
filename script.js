@@ -17,16 +17,20 @@ function onYouTubeIframeAPIReady() {
     width: "1",
     videoId: "-5q5mZbe3V8",
 
-    playerVars: {
-      playsinline: 1,
-      controls: 1,
-      rel: 0
-    },
+   playerVars: {
+  autoplay: 1,
+  playsinline: 1,
+  controls: 0,
+  rel: 0
+},
 
     events: {
-      onReady: function () {
-        musicToggle.disabled = false;
-      },
+     onReady: function () {
+  musicToggle.disabled = false;
+
+  // Mencoba memutar lagu secara otomatis
+  player.playVideo();
+},
 
       onStateChange: function (event) {
         if (event.data === YT.PlayerState.PLAYING) {
