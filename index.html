@@ -228,73 +228,35 @@
 
   <div id="youtube-player"></div>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2026 YUNAAA. Made with purpose and passion.</p>
-    <a href="#home">Back to top ↑</a>
-  </footer>
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 YUNAAA. Made with purpose and passion.</p>
+  <a href="#home">Back to top ↑</a>
+</footer>
 
-  <!-- YOUTUBE MUSIC API -->
-  <script>
-    let player;
-    let isPlaying = false;
-
-    const musicToggle = document.getElementById("musicToggle");
-    const musicIcon = document.getElementById("musicIcon");
-
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.body.appendChild(tag);
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player("youtube-player", {
-        height: "1",
-        width: "1",
-        videoId: "-5q5mZbe3V8",
-
-        playerVars: {
-          playsinline: 1,
-          controls: 1,
-          rel: 0
-        },
-
-        events: {
-          onReady: function() {
-            musicToggle.disabled = false;
-          },
-
-          onStateChange: function(event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              musicIcon.textContent = "Ⅱ";
-              musicToggle.setAttribute("aria-label", "Pause music");
-            }
-
-            if (
-              event.data === YT.PlayerState.PAUSED ||
-              event.data === YT.PlayerState.ENDED
-            ) {
-              isPlaying = false;
-              musicIcon.textContent = "▶";
-              musicToggle.setAttribute("aria-label", "Play music");
-            }
-          }
-        }
-      });
-    }
-
-    musicToggle.addEventListener("click", function() {
-      if (!player || !player.playVideo) return;
-
-      if (isPlaying) {
-        player.pauseVideo();
-      } else {
-        player.playVideo();
-      }
-    });
-  </script>
 <script src="script.js"></script>
-</body>
-</html>
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+  <div class="music-player-info">
+    <span class="music-player-label">NOW PLAYING</span>
+    <strong>Life Goes On</strong>
+    <small>BTS · BE</small>
+  </div>
+
+  <button class="music-toggle" id="musicToggle"
+    type="button" aria-label="Play music" disabled>
+    <span id="musicIcon">▶</span>
+  </button>
+</div>
+
+<div id="youtube-player"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 YUNAAA. Made with purpose and passion.</p>
+  <a href="#home">Back to top ↑</a>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
