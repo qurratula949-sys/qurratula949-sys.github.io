@@ -893,23 +893,46 @@ backTop.addEventListener("click", () => {
   });
 });
 </script>
-<!-- MOLSUM MUSIC PLAYER -->
-<div class="molsum-music">
-  <button id="molsumMusicBtn" type="button">
-    <span id="molsumMusicIcon">▶</span>
-    <span id="molsumMusicText">Play Dynamite</span>
-  </button>
+<!-- ==============================
+     MOLSUM MINI MUSIC ALBUM
+============================== -->
+
+<div class="molsum-album">
+  <div class="album-cover">
+    <img
+      src="https://i.scdn.co/image/ab67616d0000b273b5c3e2f7b7c5b7e4"
+      alt="BTS Dynamite Album"
+      onerror="this.src='https://placehold.co/400x400/30251f/ffffff?text=BTS+DYNAMITE'"
+    >
+    <span class="album-tag">NOW PLAYING</span>
+  </div>
+
+  <div class="album-info">
+    <div>
+      <p class="album-label">MOLSUM MUSIC CORNER</p>
+      <h3>Dynamite</h3>
+      <p class="album-artist">BTS · Single</p>
+    </div>
+
+    <div class="album-controls">
+      <button id="molsumPlay" aria-label="Play music">▶</button>
+      <span id="molsumStatus">Play Music</span>
+    </div>
+
+    <div class="album-progress">
+      <div id="molsumProgress"></div>
+    </div>
+  </div>
 </div>
 
-<div id="molsum-youtube-player"></div>
+<div id="molsumYoutube"></div>
 
 <script>
-  let molsumPlayer;
-  let molsumPlaying = false;
-  let molsumReady = false;
+  let molsumYT;
+  let molsumTimer;
 
   function onYouTubeIframeAPIReady() {
-    molsumPlayer = new YT.Player("molsum-youtube-player", {
+    molsumYT = new YT.Player("molsumYoutube", {
       height: "200",
       width: "200",
       videoId: "gdZLi9oWNZg",
@@ -920,44 +943,53 @@ backTop.addEventListener("click", () => {
         rel: 0
       },
       events: {
-        onReady: function () {
-          molsumReady = true;
-        },
-        onStateChange: function (event) {
-          const icon = document.getElementById("molsumMusicIcon");
-          const text = document.getElementById("molsumMusicText");
+        onStateChange: function(event) {
+          const btn = document.getElementById("molsumPlay");
+          const status = document.getElementById("molsumStatus");
 
           if (event.data === YT.PlayerState.PLAYING) {
-            molsumPlaying = true;
-            icon.textContent = "Ⅱ";
-            text.textContent = "Pause Music";
-          } else if (
-            event.data === YT.PlayerState.PAUSED ||
-            event.data === YT.PlayerState.ENDED
-          ) {
-            molsumPlaying = false;
-            icon.textContent = "▶";
-            text.textContent = "Play Dynamite";
+            btn.textContent = "Ⅱ";
+            status.textContent = "Now Playing";
+            startMolsumProgress();
+          } else {
+            btn.textContent = "▶";
+            status.textContent = "Play Music";
+            clearInterval(molsumTimer);
           }
         }
       }
     });
   }
 
-  document.getElementById("molsumMusicBtn")
-    .addEventListener("click", function () {
-      if (!molsumReady) return;
+  document.getElementById("molsumPlay").addEventListener("click", function() {
+    if (!molsumYT || !molsumYT.playVideo) return;
 
-      if (molsumPlaying) {
-        molsumPlayer.pauseVideo();
-      } else {
-        molsumPlayer.playVideo();
+    if (molsumYT.getPlayerState() === YT.PlayerState.PLAYING) {
+      molsumYT.pauseVideo();
+    } else {
+      molsumYT.playVideo();
+    }
+  });
+
+  function startMolsumProgress() {
+    clearInterval(molsumTimer);
+
+    molsumTimer = setInterval(function() {
+      if (!molsumYT || !molsumYT.getDuration) return;
+
+      const duration = molsumYT.getDuration();
+      const current = molsumYT.getCurrentTime();
+
+      if (duration > 0) {
+        document.getElementById("molsumProgress").style.width =
+          (current / duration * 100) + "%";
       }
-    });
+    }, 1000);
+  }
 
-  const molsumYTScript = document.createElement("script");
-  molsumYTScript.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(molsumYTScript);
+  const molsumScript = document.createElement("script");
+  molsumScript.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(molsumScript);
 </script>
 </body>
 </html>
