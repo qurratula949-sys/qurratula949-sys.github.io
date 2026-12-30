@@ -1181,3 +1181,59 @@ button:focus-visible {
     transform: none;
   }
 }
+/* MOLSUM MUSIC PLAYER */
+
+.molsum-music {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 99999;
+}
+
+#molsumMusicBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 23px;
+  border: 1px solid #e5a15b;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #6d3021, #a84e2e);
+  color: #fff8ee;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(70, 30, 15, 0.25);
+  transition: all 0.3s ease;
+}
+
+#molsumMusicBtn:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, #a84e2e, #d17b43);
+  box-shadow: 0 12px 30px rgba(70, 30, 15, 0.3);
+}
+
+#molsumMusicIcon {
+  font-size: 17px;
+}
+
+#molsum-youtube-player {
+  position: fixed;
+  left: -250px;
+  bottom: 0;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .molsum-music {
+    right: 15px;
+    bottom: 18px;
+  }
+
+  #molsumMusicBtn {
+    padding: 12px 18px;
+    font-size: 12px;
+  }
+}
