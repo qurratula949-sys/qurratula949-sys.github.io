@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Molsum - Dimsum Mozzarella. Lembut dimsumnya, lumer kejunya, bikin nagih terus!">
+<meta name="description" content="MOLSUM - Dimsum Mozzarella. Lembut dimsumnya, lumer kejunya, bikin nagih terus!">
 <title>MOLSUM | Dimsum Mozzarella</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,6 @@ body {
 }
 
 a { text-decoration: none; color: inherit; }
-
 button { font: inherit; }
 
 .container {
@@ -47,11 +46,12 @@ button { font: inherit; }
   margin: auto;
 }
 
+/* NAVBAR */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255,245,228,.94);
+  background: rgba(255,245,228,.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid #ead8bc;
 }
@@ -101,6 +101,7 @@ button { font: inherit; }
   cursor: pointer;
 }
 
+/* HERO */
 .hero {
   padding: 78px 0 65px;
   overflow: hidden;
@@ -199,9 +200,8 @@ button { font: inherit; }
   transform: rotate(-4deg);
 }
 
-.section {
-  padding: 85px 0;
-}
+/* GENERAL SECTION */
+.section { padding: 85px 0; }
 
 .section-heading {
   text-align: center;
@@ -224,6 +224,7 @@ button { font: inherit; }
 
 .section-heading p { color: #806650; }
 
+/* ABOUT */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -285,6 +286,7 @@ button { font: inherit; }
   color: #806650;
 }
 
+/* MENU */
 .menu-section { background: #f5e7d0; }
 
 .menu-grid {
@@ -341,6 +343,7 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
+/* PROMO */
 .promo {
   margin-top: 35px;
   padding: 35px;
@@ -375,6 +378,7 @@ button { font: inherit; }
   border-radius: 30px;
 }
 
+/* BROCHURE */
 .poster-section { background: var(--cream); }
 
 .poster-wrap {
@@ -393,6 +397,7 @@ button { font: inherit; }
   height: auto;
 }
 
+/* VALUES */
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -419,6 +424,7 @@ button { font: inherit; }
   color: #806650;
 }
 
+/* CONTACT */
 .contact-section { background: #eee8d6; }
 
 .contact-box {
@@ -429,6 +435,7 @@ button { font: inherit; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
+  align-items: center;
 }
 
 .contact-box h2 {
@@ -452,6 +459,12 @@ button { font: inherit; }
   color: var(--brown);
   font-weight: 700;
   overflow-wrap: anywhere;
+  transition: .2s;
+}
+
+.contact-item:hover {
+  background: #f1e2c9;
+  transform: translateX(4px);
 }
 
 .contact-item span {
@@ -459,6 +472,13 @@ button { font: inherit; }
   font-size: 19px;
 }
 
+.contact-item a {
+  text-decoration: underline;
+  text-decoration-color: #c8a47e;
+  text-underline-offset: 3px;
+}
+
+/* FOOTER */
 .footer {
   background: #4b2b1d;
   color: #fff2dc;
@@ -483,6 +503,7 @@ button { font: inherit; }
   padding-top: 18px;
 }
 
+/* BACK TO TOP */
 .back-top {
   position: fixed;
   right: 22px;
@@ -501,9 +522,11 @@ button { font: inherit; }
 
 .back-top.show { display: block; }
 
+/* RESPONSIVE */
 @media(max-width: 760px) {
   .nav-inner { min-height: 66px; }
   .menu-btn { display: block; }
+
   .nav-links {
     display: none;
     position: absolute;
@@ -516,12 +539,25 @@ button { font: inherit; }
     align-items: stretch;
     border-bottom: 1px solid #ead8bc;
   }
+
   .nav-links.open { display: flex; }
   .nav-cta { text-align: center; }
+
   .hero { padding: 55px 0; }
-  .hero-grid, .about-grid, .contact-box { grid-template-columns: 1fr; }
+
+  .hero-grid,
+  .about-grid,
+  .contact-box {
+    grid-template-columns: 1fr;
+  }
+
   .hero-grid { gap: 35px; }
-  .hero-image { max-width: 540px; margin: auto; }
+
+  .hero-image {
+    max-width: 540px;
+    margin: auto;
+  }
+
   .image-label { left: 5px; }
   .section { padding: 60px 0; }
   .menu-grid { grid-template-columns: 1fr; }
@@ -531,8 +567,18 @@ button { font: inherit; }
 
 @media(max-width: 420px) {
   .info-grid { grid-template-columns: 1fr; }
-  .menu-card { padding: 17px; gap: 11px; }
-  .menu-icon { width: 48px; height: 48px; font-size: 24px; }
+
+  .menu-card {
+    padding: 17px;
+    gap: 11px;
+  }
+
+  .menu-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
   .price { font-size: 13px; }
 }
 </style>
@@ -558,6 +604,7 @@ button { font: inherit; }
 
 <main>
 
+<!-- HERO -->
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div>
@@ -585,6 +632,7 @@ button { font: inherit; }
   </div>
 </section>
 
+<!-- ABOUT -->
 <section class="section" id="about">
   <div class="container">
     <div class="section-heading">
@@ -603,6 +651,7 @@ button { font: inherit; }
           produksi yang higienis, Molsum hadir sebagai pilihan
           camilan yang nikmat untuk dinikmati bersama.
         </p>
+
         <div class="about-note">
           "Lembut Dimsumnya, Lumer Kejunya, Bikin Nagih Terus!"
         </div>
@@ -622,11 +671,13 @@ button { font: inherit; }
             <strong>Cheesy</strong>
             <span>Keju mozzarella</span>
           </div>
+
           <div class="info-card">
             <div class="emoji">🥟</div>
             <strong>Soft</strong>
             <span>Dimsum lembut</span>
           </div>
+
           <div class="info-card">
             <div class="emoji">♡</div>
             <strong>Delicious</strong>
@@ -638,6 +689,7 @@ button { font: inherit; }
   </div>
 </section>
 
+<!-- MENU -->
 <section class="section menu-section" id="menu">
   <div class="container">
     <div class="section-heading">
@@ -647,6 +699,7 @@ button { font: inherit; }
     </div>
 
     <div class="menu-grid">
+
       <article class="menu-card">
         <div class="menu-icon">🥟</div>
         <div class="menu-info">
@@ -682,6 +735,7 @@ button { font: inherit; }
         </div>
         <div class="price">Rp7.000</div>
       </article>
+
     </div>
 
     <div class="promo">
@@ -693,6 +747,7 @@ button { font: inherit; }
   </div>
 </section>
 
+<!-- BROSUR -->
 <section class="section poster-section" id="poster">
   <div class="container">
     <div class="section-heading">
@@ -708,6 +763,7 @@ button { font: inherit; }
   </div>
 </section>
 
+<!-- KEUNGGULAN -->
 <section class="section">
   <div class="container">
     <div class="section-heading">
@@ -738,37 +794,59 @@ button { font: inherit; }
   </div>
 </section>
 
+<!-- KONTAK -->
 <section class="section contact-section" id="contact">
   <div class="container">
     <div class="contact-box">
+
       <div>
         <span class="eyebrow">LET'S GET IN TOUCH</span>
         <h2>Hubungi Kami!</h2>
         <p>
-          Ingin mengetahui lebih lanjut tentang MOLSUM?
-          Temukan kami melalui informasi kontak berikut.
+          Ingin mengetahui lebih lanjut atau melakukan pemesanan MOLSUM?
+          Hubungi kami melalui WhatsApp atau email.
         </p>
+        <br>
+        <a class="btn btn-primary"
+           href="https://wa.me/6285330165036"
+           target="_blank"
+           rel="noopener">
+          Pesan via WhatsApp ↗
+        </a>
       </div>
 
       <div class="contact-list">
+
         <div class="contact-item">
-          <span>📍</span> Pamekasan, Madura
+          <span>📍</span>
+          Pamekasan, Madura
         </div>
 
         <div class="contact-item">
-          <span>📞</span> 08xxxxxxxxxx
+          <span>📞</span>
+          <a href="https://wa.me/6285330165036"
+             target="_blank"
+             rel="noopener">
+            085330165036
+          </a>
         </div>
 
         <div class="contact-item">
           <span>📸</span>
           <a href="https://instagram.com/molsum.dimsum"
-             target="_blank" rel="noopener">@molsum.dimsum</a>
+             target="_blank"
+             rel="noopener">
+            @molsum.dimsum
+          </a>
         </div>
 
         <div class="contact-item">
           <span>✉️</span>
-          <a href="mailto:molsum@gmail.com">molsum@gmail.com</a>
+          <a href="mailto:qurratula949@gmail.com">
+            qurratula949@gmail.com
+          </a>
         </div>
+
       </div>
     </div>
   </div>
@@ -776,6 +854,7 @@ button { font: inherit; }
 
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
   <div class="container">
     <h2>MOLSUM ♡</h2>
@@ -808,7 +887,10 @@ window.addEventListener("scroll", () => {
 });
 
 backTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 });
 </script>
 
