@@ -4,9 +4,16 @@
    ========================================= */
 
 // 1. MASUKKAN KONFIGURASI DI SINI
+
 const CONFIG = {
   SUPABASE_URL: "MASUKKAN_SUPABASE_PROJECT_URL",
   SUPABASE_KEY: "MASUKKAN_SUPABASE_PUBLISHABLE_KEY",
+  ADMIN_UID: "MASUKKAN_UID_ADMIN",
+
+  EMAILJS_PUBLIC_KEY: "SMz2c_2tsUzmiV1Y5",
+  EMAILJS_SERVICE_ID: "service_sd6n3xk",
+  EMAILJS_TEMPLATE_ID: "template_dcp67vg"
+};
 
   // UID admin dari Supabase Authentication
   ADMIN_UID: "MASUKKAN_UID_ADMIN",
