@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ruang Karya — arsip tulisan dan kreativitas Qurrotul A'yuni.">
+<title>RUANG KARYA | Qurrotul A'yuni</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#beranda">RUANG <span>KARYA.</span></a>
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#karya">Karya</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<section class="hero" id="beranda">
+  <div class="hero-content">
+    <span class="eyebrow">PERSONAL CREATIVE ARCHIVE</span>
+    <h1>Setiap Karya<br>Punya <span>Cerita.</span></h1>
+    <p>
+      Sebuah ruang untuk menyimpan gagasan, merangkai kata,
+      mengembangkan kreativitas, dan mengabadikan perjalanan
+      melalui karya.
+    </p>
+    <a href="#karya" class="btn">Jelajahi Karya</a>
+    <button class="btn btn-outline" onclick="openEditor()">+ Tulis Karya</button>
+  </div>
+  <div class="hero-decoration">
+    <span>R.</span>
+    <small>THINK · WRITE · CREATE</small>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="about-card">
+    <span class="about-symbol">R.</span>
+    <h3>Ruang untuk Berkarya</h3>
+    <p>Think • Write • Create • Inspire</p>
+  </div>
+  <div class="about-text">
+    <span class="eyebrow">ABOUT THIS SPACE</span>
+    <h2>Tentang Ruang Karya</h2>
+    <p>
+      Ruang Karya merupakan arsip digital pribadi milik
+      Qurrotul A'yuni. Website ini menjadi tempat untuk
+      mendokumentasikan tulisan, pemikiran, hasil pembelajaran,
+      serta berbagai karya kreatif.
+    </p>
+    <p>
+      Setiap tulisan adalah bagian dari perjalanan. Tidak harus
+      sempurna untuk menjadi berarti, karena setiap karya
+      menyimpan proses dan pembelajaran.
+    </p>
+  </div>
+</section>
+
+<section class="works" id="karya">
+  <div class="section-heading">
+    <span class="eyebrow">MY COLLECTION</span>
+    <h2>Jelajahi Karya</h2>
+    <p>Temukan berbagai tulisan dan hasil kreativitas.</p>
+  </div>
+
+  <input class="search" id="search" placeholder="Cari judul atau deskripsi karya..." oninput="renderWorks()">
+  <div class="categories" id="categories"></div>
+  <div class="work-grid" id="workGrid"></div>
+</section>
+
+<section class="quote">
+  <span class="eyebrow">A LITTLE REMINDER</span>
+  <h2>“Gagasan menjadi berarti ketika berani dituangkan menjadi karya.”</h2>
+  <p>RUANG KARYA — QURROTUL A'YUNI</p>
+</section>
+
+<section class="contact" id="kontak">
+  <span class="eyebrow">GET IN TOUCH</span>
+  <h2>Mari Terhubung</h2>
+  <p>Terima kasih telah mengunjungi Ruang Karya.</p>
+  <a href="mailto:qurratula949@gmail.com" class="btn">Kirim Email</a>
+</section>
+
+<footer>
+  <p>© 2026 RUANG KARYA · Created by Qurrotul A'yuni</p>
+</footer>
+
+<!-- FORM TULIS KARYA -->
+<div class="modal" id="editorModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('editorModal')">×</button>
+    <span class="eyebrow">WRITER SPACE</span>
+    <h2 id="editorHeading">Tulis Karya Baru</h2>
+
+    <form id="editorForm">
+      <input type="hidden" id="editId">
+
+      <label for="title">Judul Karya</label>
+      <input id="title" required maxlength="150" placeholder="Masukkan judul karya">
+
+      <label for="category">Kategori</label>
+      <select id="category">
+        <option>KTI</option>
+        <option>Cerpen</option>
+        <option>Esai</option>
+        <option>Artikel</option>
+        <option>Desain</option>
+        <option>Akademik</option>
+        <option>Lainnya</option>
+      </select>
+
+      <label for="excerpt">Deskripsi Singkat</label>
+      <textarea id="excerpt" required placeholder="Tuliskan deskripsi singkat..."></textarea>
+
+      <label for="content">Isi Karya</label>
+      <textarea id="content" class="content-input" required placeholder="Mulai tuliskan karyamu di sini..."></textarea>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Simpan Karya</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('editorModal')">Batal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- HALAMAN BACA KARYA -->
+<div class="modal" id="articleModal">
+  <div class="modal-box article-box">
+    <button class="close" onclick="closeModal('articleModal')">×</button>
+    <span class="eyebrow" id="articleCategory"></span>
+    <h2 id="articleTitle"></h2>
+    <p id="articleExcerpt"></p>
+    <div class="article-content" id="articleContent"></div>
+
+    <div class="comment-area">
+      <h3>Komentar Pembaca</h3>
+      <div id="comments"></div>
+      <form id="commentForm">
+        <label for="commentName">Nama</label>
+        <input id="commentName" required maxlength="40" placeholder="Nama kamu">
+        <label for="commentText">Komentar</label>
+        <textarea id="commentText" required maxlength="1000" placeholder="Tulis komentar..."></textarea>
+        <button class="btn" type="submit">Kirim Komentar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const categories = ["Semua","KTI","Cerpen","Esai","Artikel","Desain","Akademik","Lainnya"];
+let selectedCategory = "Semua";
+let currentArticle = null;
+
+const starterWorks = [
+  {
+    id:"sample1",
+    title:"Di Balik Sebuah Impian",
+    category:"Esai",
+    excerpt:"Refleksi tentang pendidikan, cita-cita, dan keberanian untuk terus belajar.",
+    content:"Setiap impian berawal dari keberanian untuk membayangkan masa depan. Pendidikan menjadi salah satu jalan untuk mengenal dunia, mengembangkan kemampuan, dan memberikan manfaat bagi sesama."
+  },
+  {
+    id:"sample2",
+    title:"Catatan Kecil Seorang Pembelajar",
+    category:"Artikel",
+    excerpt:"Tentang proses belajar, kesabaran, dan arti dari setiap pengalaman.",
+    content:"Belajar bukan hanya tentang mendapatkan nilai. Belajar juga tentang memahami, bertanya, mencoba, dan tidak berhenti memperbaiki diri."
+  },
+  {
+    id:"sample3",
+    title:"Kumpulan Ide Kreatif",
+    category:"Akademik",
+    excerpt:"Ruang dokumentasi ide dan catatan pembelajaran.",
+    content:"Di sini berbagai ide dapat dikembangkan menjadi tulisan, penelitian, maupun karya kreatif."
+  }
+];
+
+function getWorks() {
+  try {
+    const saved = localStorage.getItem("ruangKaryaWorks");
+    return saved ? JSON.parse(saved) : starterWorks;
+  } catch {
+    return starterWorks;
+  }
+}
+
+function saveWorks(data) {
+  localStorage.setItem("ruangKaryaWorks", JSON.stringify(data));
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[c]));
+}
+
+function renderCategories() {
+  document.getElementById("categories").innerHTML = categories.map(c =>
+    `<button class="category ${c === selectedCategory ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>`
+  ).join("");
+}
+
+function filterCategory(category) {
+  selectedCategory = category;
+  renderCategories();
+  renderWorks();
+}
+
+function renderWorks() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const works = getWorks().filter(w =>
+    (selectedCategory === "Semua" || w.category === selectedCategory) &&
+    (w.title.toLowerCase().includes(query) || w.excerpt.toLowerCase().includes(query))
+  );
+
+  const grid = document.getElementById("workGrid");
+
+  if (!works.length) {
+    grid.innerHTML = '<div class="empty">Belum ada karya pada kategori ini.</div>';
+    return;
+  }
+
+  grid.innerHTML = works.map(w => `
+    <article class="work-card">
+      <span class="work-number">01 / COLLECTION</span>
+      <small>${escapeHTML(w.category)}</small>
+      <h3>${escapeHTML(w.title)}</h3>
+      <p>${escapeHTML(w.excerpt)}</p>
+      <button class="btn btn-small" onclick="openArticle('${w.id}')">Baca Karya →</button>
+      ${w.id.startsWith("sample") ? "" : `
+        <div class="card-actions">
+          <button class="btn btn-small btn-outline" onclick="editWork('${w.id}')">Edit</button>
+          <button class="btn btn-small btn-outline" onclick="deleteWork('${w.id}')">Hapus</button>
+        </div>
+      `}
+    </article>
+  `).join("");
+}
+
+function openEditor() {
+  document.getElementById("editorForm").reset();
+  document.getElementById("editId").value = "";
+  document.getElementById("editorHeading").textContent = "Tulis Karya Baru";
+  document.getElementById("editorModal").classList.add("show");
+}
+
+function editWork(id) {
+  const w = getWorks().find(x => x.id === id);
+  if (!w) return;
+
+  document.getElementById("editId").value = w.id;
+  document.getElementById("title").value = w.title;
+  document.getElementById("category").value = w.category;
+  document.getElementById("excerpt").value = w.excerpt;
+  document.getElementById("content").value = w.content;
+  document.getElementById("editorHeading").textContent = "Edit Karya";
+  document.getElementById("editorModal").classList.add("show");
+}
+
+document.getElementById("editorForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const works = getWorks();
+  const id = document.getElementById("editId").value;
+
+  const item = {
+    id: id || ("work" + Date.now()),
+    title: document.getElementById("title").value.trim(),
+    category: document.getElementById("category").value,
+    excerpt: document.getElementById("excerpt").value.trim(),
+    content: document.getElementById("content").value.trim()
+  };
+
+  if (id) {
+    const index = works.findIndex(w => w.id === id);
+    if (index !== -1) works[index] = item;
+  } else {
+    works.unshift(item);
+  }
+
+  saveWorks(works);
+  closeModal("editorModal");
+  renderWorks();
+});
+
+function deleteWork(id) {
+  if (!confirm("Yakin ingin menghapus karya ini?")) return;
+  saveWorks(getWorks().filter(w => w.id !== id));
+  renderWorks();
+}
+
+function openArticle(id) {
+  const w = getWorks().find(x => x.id === id);
+  if (!w) return;
+
+  currentArticle = id;
+  document.getElementById("articleCategory").textContent = w.category;
+  document.getElementById("articleTitle").textContent = w.title;
+  document.getElementById("articleExcerpt").textContent = w.excerpt;
+  document.getElementById("articleContent").textContent = w.content;
+
+  renderComments();
+  document.getElementById("articleModal").classList.add("show");
+}
+
+function getComments() {
+  try {
+    return JSON.parse(localStorage.getItem("ruangKaryaComments")) || {};
+  } catch {
+    return {};
+  }
+}
+
+function renderComments() {
+  const all = getComments();
+  const list = all[currentArticle] || [];
+
+  document.getElementById("comments").innerHTML = list.length
+    ? list.map(c => `
+      <div class="comment">
+        <strong>${escapeHTML(c.name)}</strong>
+        <p>${escapeHTML(c.text)}</p>
+      </div>
+    `).join("")
+    : "<p class='no-comment'>Belum ada komentar. Jadilah yang pertama berkomentar.</p>";
+}
+
+document.getElementById("commentForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const all = getComments();
+  if (!all[currentArticle]) all[currentArticle] = [];
+
+  all[currentArticle].push({
+    name: document.getElementById("commentName").value.trim(),
+    text: document.getElementById("commentText").value.trim()
+  });
+
+  localStorage.setItem("ruangKaryaComments", JSON.stringify(all));
+  document.getElementById("commentForm").reset();
+  renderComments();
+});
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+renderCategories();
+renderWorks();
+</script>
+</body>
+</html>
