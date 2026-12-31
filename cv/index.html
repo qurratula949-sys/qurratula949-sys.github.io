@@ -1,501 +1,1415 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The biography and personal journey of Qurrotul A'yuni.">
+  <meta name="description" content="Personal biography website of Qurrotul A'yuni">
   <title>Qurrotul A'yuni | Personal Biography</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --navy: #263942;
+      --navy-dark: #1b2b32;
+      --sage: #87998b;
+      --sage-light: #e8eee8;
+      --cream: #f8f7f2;
+      --white: #ffffff;
+      --gold: #b9a477;
+      --text: #4c5550;
+      --muted: #89918a;
+      --border: #e9e9e2;
+      --shadow: 0 12px 35px rgba(38, 57, 66, .07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--white);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 88%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      color: var(--sage);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.2;
+    }
+
+    .section-heading h2 span {
+      color: var(--sage);
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(248, 247, 242, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0,0,0,.04);
+    }
+
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-size: 11px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      padding: 75px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .hero-content {
+      max-width: 570px;
+    }
+
+    .hero-label {
+      color: var(--sage);
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(40px, 6vw, 65px);
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--sage);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 470px;
+      margin-bottom: 27px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 19px;
+      border: 1px solid var(--navy);
+      background: var(--navy);
+      color: white;
+      font-size: 11px;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      background: var(--sage);
+      border-color: var(--sage);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      color: white;
+    }
+
+    .hero-note {
+      margin-top: 28px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .photo-frame {
+      width: min(330px, 100%);
+      height: 390px;
+      padding: 9px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 160px 160px 18px 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 150px 150px 12px 12px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .about-card {
+      padding: 38px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .about-card h3 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      line-height: 1.4;
+      margin: 12px 0 17px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .about-tag {
+      color: var(--sage);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .about-facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .fact-card {
+      min-height: 125px;
+      padding: 20px;
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: .25s;
+    }
+
+    .fact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .fact-icon {
+      color: var(--gold);
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .fact-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+
+    .fact-card strong {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 14px;
+    }
+
+    /* EDUCATION */
+
+    .education {
+      background: var(--cream);
+    }
+
+    .timeline {
+      max-width: 700px;
+      margin: auto;
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: #cbd5cb;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: white;
+      padding: 23px 25px;
+      margin-bottom: 15px;
+      border: 1px solid var(--border);
+      box-shadow: 0 5px 20px rgba(0,0,0,.025);
+      transition: .25s;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(5px);
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 30px;
+      width: 9px;
+      height: 9px;
+      background: var(--sage);
+      border: 3px solid var(--cream);
+      border-radius: 50%;
+    }
+
+    .timeline-item h3 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .timeline-item span {
+      display: inline-block;
+      color: var(--sage);
+      background: var(--sage-light);
+      padding: 3px 9px;
+      font-size: 9px;
+      margin-top: 10px;
+    }
+
+    /* ORGANIZATION */
+
+    .organization-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .organization-card {
+      padding: 30px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: .25s;
+    }
+
+    .organization-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .organization-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .organization-icon {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      color: var(--sage);
+      background: var(--sage-light);
+      border-radius: 50%;
+    }
+
+    .organization-year {
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    .organization-card h3 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
+
+    .organization-card p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .organization-role {
+      display: inline-block;
+      margin-top: 17px;
+      padding-bottom: 4px;
+      color: var(--sage);
+      border-bottom: 1px solid var(--sage);
+      font-size: 10px;
+    }
+
+    /* ACHIEVEMENTS */
+
+    .achievements {
+      background: var(--sage-light);
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .achievement-card {
+      min-height: 155px;
+      padding: 23px 19px;
+      background: white;
+      border: 1px solid rgba(0,0,0,.04);
+      border-radius: 5px;
+      transition: .25s;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .achievement-icon {
+      font-size: 20px;
+      margin-bottom: 13px;
+    }
+
+    .achievement-card h3 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .achievement-card p {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .achievement-note {
+      text-align: center;
+      color: #7e8b80;
+      font-size: 10px;
+      margin-top: 25px;
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-cover {
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .project-cover.personal {
+      background: #dfe9e1;
+    }
+
+    .project-cover.molsum {
+      background: #f0dfc9;
+    }
+
+    .project-cover h3 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      line-height: 1.2;
+    }
+
+    .project-cover small {
+      display: block;
+      color: #69766d;
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .project-info {
+      padding: 23px;
+    }
+
+    .project-category {
+      color: var(--sage);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .project-info h3 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      margin: 9px 0;
+    }
+
+    .project-info p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 15px;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 4px;
+    }
+
+    /* MEDICINE */
+
+    .medicine {
+      color: white;
+      background: var(--navy);
+    }
+
+    .medicine-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .5fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .medicine .eyebrow {
+      color: #b9c8b9;
+    }
+
+    .medicine h2 {
+      color: white;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .medicine h2 span {
+      color: #b9c8b9;
+    }
+
+    .medicine p {
+      color: #c4cfce;
+      font-size: 12px;
+      max-width: 600px;
+      margin-bottom: 16px;
+    }
+
+    .medicine-quote {
+      color: #d5c39b !important;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+    }
+
+    .medicine-symbol {
+      width: 125px;
+      height: 125px;
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      color: #d1c29d;
+      border: 1px solid rgba(209,194,157,.5);
+      outline: 1px solid rgba(209,194,157,.25);
+      outline-offset: 8px;
+      border-radius: 50%;
+      font-size: 48px;
+    }
+
+    /* CONTACT */
+
+    .contact-card {
+      max-width: 650px;
+      margin: auto;
+      padding: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .contact-card h3 {
+      color: var(--navy);
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      padding: 12px 16px;
+      color: white;
+      background: var(--navy);
+      font-size: 11px;
+      white-space: nowrap;
+      transition: .25s;
+    }
+
+    .contact-email:hover {
+      background: var(--sage);
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 35px 0 25px;
+      text-align: center;
+      color: #d4dcda;
+      background: var(--navy-dark);
+    }
+
+    .footer-logo {
+      color: #d7c9a5;
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 10px;
+      color: #aebbb8;
+    }
+
+    .footer-copy {
+      margin-top: 18px;
+      font-size: 9px;
+      color: #879792;
+    }
+
+    /* MUSIC PLAYER */
+
+    .music-player {
+      position: fixed;
+      right: 20px;
+      bottom: 18px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 245px;
+      padding: 10px 13px;
+      background: rgba(255,255,255,.96);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      border-radius: 5px;
+    }
+
+    .music-disc {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: white;
+      background: var(--sage);
+      border-radius: 50%;
+      font-size: 14px;
+    }
+
+    .music-details {
+      min-width: 0;
+    }
+
+    .music-details strong {
+      display: block;
+      color: var(--navy);
+      font-size: 10px;
+    }
+
+    .music-details small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    .music-button {
+      width: 31px;
+      height: 31px;
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 50%;
+      color: white;
+      background: var(--navy);
+      cursor: pointer;
+    }
+
+    #youtube-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 13px;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .achievement-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .section {
+        padding: 75px 0;
+      }
+
+      .nav-inner {
+        min-height: 62px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 6%;
+        background: var(--cream);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 11px 0;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 38px;
+      }
+
+      .hero-content {
+        margin: auto;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-note {
+        margin-top: 20px;
+      }
+
+      .photo-frame {
+        width: 250px;
+        height: 310px;
+      }
+
+      .about-card {
+        padding: 25px;
+      }
+
+      .organization-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement-grid {
+        gap: 10px;
+      }
+
+      .achievement-card {
+        padding: 18px 14px;
+      }
+
+      .medicine-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .medicine p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .medicine-symbol {
+        width: 90px;
+        height: 90px;
+        font-size: 35px;
+      }
+
+      .contact-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+      }
+
+      .music-player {
+        right: 10px;
+        bottom: 10px;
+        max-width: 220px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .about-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .achievement-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
   <!-- NAVIGATION -->
   <header class="navbar">
-    <a href="#home" class="logo">Q<span>.</span>A</a>
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Q.A</a>
 
-    <nav id="navMenu">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+        ☰
+      </button>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-      ☰
-    </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
   </header>
 
   <main>
 
     <!-- HERO -->
-    <section class="hero section" id="home">
-      <div class="hero-text">
-        <p class="eyebrow">WELCOME TO MY PERSONAL WEBSITE</p>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
 
-        <h1>
-          Hello, I'm <br>
-          <span>Qurrotul A'yuni.</span>
-        </h1>
+        <div class="hero-content">
+          <div class="hero-label">WELCOME TO MY PERSONAL WEBSITE</div>
 
-        <p class="hero-description">
-          A student, a dreamer, and a lifelong learner.
-          Exploring knowledge, creativity, and meaningful experiences
-          while taking small steps toward a future in medicine.
-        </p>
+          <h1>
+            Hello, I'm<br>
+            <span>Qurrotul A'yuni.</span>
+          </h1>
 
-        <div class="hero-buttons">
-          <a href="#about" class="btn btn-primary">Discover My Story</a>
-          <a href="#contact" class="btn btn-outline">Get In Touch</a>
+          <p class="hero-description">
+            A student, a curious mind, and a lifelong learner.
+            Exploring technology, creativity, and knowledge while
+            taking small steps toward a meaningful future.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#about" class="btn">Discover My Story</a>
+            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+          </div>
+
+          <p class="hero-note">✦ Learning today, growing for tomorrow.</p>
         </div>
 
-        <div class="hero-note">
-          <span></span>
-          Learning today, inspiring tomorrow.
-        </div>
-      </div>
-
-      <div class="photo-frame">
-    <img
-      src="https://res.cloudinary.com/yxfz0tph/image/upload/v1798686329/Sage_Green_Future_Doctor_Study_Corner.png"
-      alt="Sage Green Future Doctor Study Corner"
-   >
-  </div>
-
-        <div class="floating-card card-one">
-          <span class="mini-icon">✦</span>
-          <div>
-            <strong>Dream Big</strong>
-            <small>Work with purpose</small>
+        <div class="hero-visual">
+          <div class="photo-frame">
+            <img
+              src="https://res.cloudinary.com/yxfz0tph/image/upload/v1798686329/Sage_Green_Future_Doctor_Study_Corner.png"
+              alt="Qurrotul A'yuni - Personal Biography">
           </div>
         </div>
 
-        <div class="floating-card card-two">
-          <span class="mini-icon">♡</span>
-          <div>
-            <strong>Future Doctor</strong>
-            <small>A dream worth pursuing</small>
-          </div>
-        </div>
-
-        <div class="circle-decoration"></div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="section about-section" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">GET TO KNOW ME</p>
-        <h2>About <span>Me</span></h2>
-        <p>A little introduction about who I am and what I love.</p>
-      </div>
+    <section class="section" id="about">
+      <div class="container">
 
-      <div class="about-grid">
-        <div class="about-main">
-          <span class="number-label">01 / INTRODUCTION</span>
-          <h3>A curious mind with meaningful dreams.</h3>
-
-          <p>
-            My name is Qurrotul A'yuni. I am a student who believes that
-            education is one of the most meaningful ways to build a better
-            future. I enjoy learning new things, exploring ideas, and
-            developing my abilities through different experiences.
-          </p>
-
-          <p>
-            I have a strong interest in reading, writing, mathematics,
-            technology, and creative activities. Every experience is an
-            opportunity to learn, improve, and grow.
-          </p>
+        <div class="section-heading">
+          <div class="eyebrow">GET TO KNOW ME</div>
+          <h2>About <span>Me</span></h2>
+          <p>A little introduction about who I am and what I love.</p>
         </div>
 
-        <div class="about-details">
-          <div class="detail-card">
-            <span class="detail-icon">✧</span>
-            <small>Full Name</small>
-            <h4>Qurrotul A'yuni</h4>
+        <div class="about-grid">
+
+          <div class="about-card">
+            <div class="about-tag">MY PERSONAL STORY</div>
+            <h3>A curious mind with meaningful dreams.</h3>
+
+            <p>
+              My name is Qurrotul A'yuni. I am a student who enjoys
+              learning, discovering new things, and developing myself
+              through meaningful experiences.
+            </p>
+
+            <p>
+              I love reading, writing, and mathematics. I am also
+              interested in technology, website development, and
+              graphic design.
+            </p>
+
+            <p>
+              I believe that every small effort can become a valuable
+              part of a bigger journey.
+            </p>
           </div>
 
-          <div class="detail-card">
-            <span class="detail-icon">⌂</span>
-            <small>Occupation</small>
-            <h4>Student</h4>
-          </div>
+          <div class="about-facts">
 
-          <div class="detail-card">
-            <span class="detail-icon">♡</span>
-            <small>Hobbies</small>
-            <h4>Reading, Writing & Calculating</h4>
-          </div>
+            <div class="fact-card">
+              <div class="fact-icon">✧</div>
+              <small>Full Name</small>
+              <strong>Qurrotul A'yuni</strong>
+            </div>
 
-          <div class="detail-card">
-            <span class="detail-icon">✦</span>
-            <small>Future Goal</small>
-            <h4>Becoming a Doctor</h4>
+            <div class="fact-card">
+              <div class="fact-icon">⌂</div>
+              <small>Status</small>
+              <strong>Student</strong>
+            </div>
+
+            <div class="fact-card">
+              <div class="fact-icon">♡</div>
+              <small>Hobbies</small>
+              <strong>Reading, Writing & Calculating</strong>
+            </div>
+
+            <div class="fact-card">
+              <div class="fact-icon">✦</div>
+              <small>Future Dream</small>
+              <strong>Becoming a Doctor</strong>
+            </div>
+
           </div>
         </div>
       </div>
     </section>
 
     <!-- EDUCATION -->
-    <section class="section education-section" id="education">
-      <div class="section-heading">
-        <p class="eyebrow">MY LEARNING JOURNEY</p>
-        <h2>Education <span>Journey</span></h2>
-        <p>Every school has been a part of my growth.</p>
-      </div>
+    <section class="section education" id="education">
+      <div class="container">
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-number">01</span>
-            <span class="timeline-label">Early Childhood Education</span>
+        <div class="section-heading">
+          <div class="eyebrow">MY LEARNING EXPERIENCE</div>
+          <h2>Education <span>Journey</span></h2>
+          <p>Every step has been a part of my growth.</p>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
             <h3>PAUD Riyadus Sholihin</h3>
-            <p>The beginning of my educational journey.</p>
+            <p>My first learning experience and childhood education.</p>
           </div>
-        </div>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-number">02</span>
-            <span class="timeline-label">Kindergarten</span>
+          <div class="timeline-item">
             <h3>RA Riyadus Sholihin</h3>
-            <p>Building my first learning experiences.</p>
+            <p>Building early knowledge and learning experiences.</p>
           </div>
-        </div>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-number">03</span>
-            <span class="timeline-label">Elementary School</span>
+          <div class="timeline-item">
             <h3>MI Miftahul Falah</h3>
-            <p>Developing basic knowledge and learning habits.</p>
+            <p>Developing basic academic skills and discovering new interests.</p>
           </div>
-        </div>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-number">04</span>
-            <span class="timeline-label">Junior High School</span>
+          <div class="timeline-item">
             <h3>SMP Miftahul Falah</h3>
-            <p>Discovering interests and developing new skills.</p>
+            <p>Growing through school activities and learning opportunities.</p>
           </div>
-        </div>
 
-        <div class="timeline-item current">
-          <div class="timeline-dot"></div>
-          <div class="timeline-card">
-            <span class="timeline-number">05</span>
-            <span class="timeline-label">Current Education</span>
+          <div class="timeline-item">
             <h3>MA Nurul Jadid Kadur</h3>
-            <p>Continuing my education and preparing for the future.</p>
-            <span class="current-tag">Currently Studying</span>
+            <p>Continuing my academic journey and developing my potential.</p>
+            <span>Currently Studying</span>
           </div>
+
         </div>
       </div>
     </section>
 
     <!-- ORGANIZATION -->
-    <section class="section experience-section" id="experience">
-      <div class="section-heading">
-        <p class="eyebrow">LEADERSHIP & INVOLVEMENT</p>
-        <h2>Organization <span>Experience</span></h2>
-        <p>Learning responsibility, teamwork, and leadership.</p>
-      </div>
+    <section class="section" id="experience">
+      <div class="container">
 
-      <div class="experience-grid">
-        <article class="experience-card">
-          <div class="experience-top">
-            <span class="experience-icon">✦</span>
-            <span class="experience-date">2022 — 2024</span>
-          </div>
-          <h3>OSIS SMP Miftahul Falah</h3>
-          <p>
-            Participated in student organization activities and gained
-            experience in teamwork, communication, and responsibility.
-          </p>
-          <span class="experience-category">Student Organization</span>
-        </article>
+        <div class="section-heading">
+          <div class="eyebrow">LEADERSHIP & PARTICIPATION</div>
+          <h2>Organization <span>Experience</span></h2>
+          <p>Learning to grow, contribute, and work with others.</p>
+        </div>
 
-        <article class="experience-card">
-          <div class="experience-top">
-            <span class="experience-icon">✧</span>
-            <span class="experience-date">2025 — Present</span>
+        <div class="organization-grid">
+
+          <div class="organization-card">
+            <div class="organization-top">
+              <div class="organization-icon">✧</div>
+              <div class="organization-year">2022 — 2024</div>
+            </div>
+
+            <h3>OSIS SMP Miftahul Falah</h3>
+
+            <p>
+              Participating in student organization activities,
+              learning teamwork, responsibility, and communication.
+            </p>
+
+            <span class="organization-role">Student Organization Experience</span>
           </div>
-          <h3>OSIS MA Nurul Jadid Kadur</h3>
-          <p>
-            Continuing to develop leadership skills, contribute to school
-            activities, and learn to work collaboratively.
-          </p>
-          <span class="experience-category">Student Organization</span>
-        </article>
+
+          <div class="organization-card">
+            <div class="organization-top">
+              <div class="organization-icon">✧</div>
+              <div class="organization-year">2025 — Present</div>
+            </div>
+
+            <h3>OSIS MA Nurul Jadid Kadur</h3>
+
+            <p>
+              Taking part in school organization activities and
+              developing leadership, discipline, and collaboration.
+            </p>
+
+            <span class="organization-role">Student Organization Experience</span>
+          </div>
+
+        </div>
       </div>
     </section>
 
     <!-- ACHIEVEMENTS -->
-    <section class="section achievements-section" id="achievements">
-      <div class="section-heading">
-        <p class="eyebrow">MILESTONES & RECOGNITION</p>
-        <h2>My <span>Achievements</span></h2>
-        <p>Small milestones that encourage me to keep improving.</p>
-      </div>
+    <section class="section achievements" id="achievements">
+      <div class="container">
 
-      <div class="achievement-grid">
-        <article class="achievement-card">
-          <span class="achievement-index">01</span>
-          <div class="achievement-icon">🏆</div>
-          <h3>Harapan 2</h3>
-          <p>Olimpiade PAI se-Madura</p>
-        </article>
+        <div class="section-heading">
+          <div class="eyebrow">MILESTONES & RECOGNITION</div>
+          <h2>My <span>Achievements</span></h2>
+          <p>Small milestones that remind me to keep learning.</p>
+        </div>
 
-        <article class="achievement-card">
-          <span class="achievement-index">02</span>
-          <div class="achievement-icon">🎨</div>
-          <h3>Harapan 3</h3>
-          <p>Kompetisi Desain Grafis se-Kabupaten/Kota</p>
-        </article>
+        <div class="achievement-grid">
 
-        <article class="achievement-card">
-          <span class="achievement-index">03</span>
-          <div class="achievement-icon">✧</div>
-          <h3>Class Champion</h3>
-          <p>Academic achievement at school</p>
-        </article>
-
-        <article class="achievement-card">
-          <span class="achievement-index">04</span>
-          <div class="achievement-icon">☆</div>
-          <h3>Best Student</h3>
-          <p>Recognition for academic performance</p>
-        </article>
-      </div>
-
-      <p class="achievement-note">
-        And many more learning experiences along the way.
-      </p>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section projects-section" id="projects">
-      <div class="section-heading">
-        <p class="eyebrow">CREATIVE WORKS</p>
-        <h2>Selected <span>Projects</span></h2>
-        <p>A collection of digital projects and creative explorations.</p>
-      </div>
-
-      <div class="project-grid">
-
-        <article class="project-card">
-          <div class="project-preview personal-preview">
-            <span class="preview-label">PERSONAL WEBSITE</span>
-            <div class="preview-content">
-              <span>HELLO, I'M</span>
-              <strong>Qurrotul<br>A'yuni.</strong>
-              <small>Student • Creator • Dreamer</small>
-            </div>
-            <div class="preview-decoration"></div>
+          <div class="achievement-card">
+            <div class="achievement-icon">🏆</div>
+            <h3>Harapan 2</h3>
+            <p>Olimpiade PAI se-Madura.</p>
           </div>
 
-          <div class="project-info">
-            <span class="project-type">WEB DEVELOPMENT</span>
-            <h3>Personal Website</h3>
-            <p>
-              A digital space to introduce myself, share my interests,
-              and document my personal journey.
-            </p>
-            <a href="https://yunaaa.my.id/" target="_blank" rel="noopener noreferrer">
-              Visit Website ↗
-            </a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-preview molsum-preview">
-            <span class="preview-label">FOOD BUSINESS WEBSITE</span>
-            <div class="molsum-content">
-              <span>MOELSUM</span>
-              <strong>DIMSUM<br>MOZZARELLA</strong>
-              <small>Soft • Delicious • Cheesy</small>
-            </div>
-            <div class="molsum-decoration">✦</div>
+          <div class="achievement-card">
+            <div class="achievement-icon">🎨</div>
+            <h3>Harapan 3</h3>
+            <p>Kompetisi desain grafis tingkat kabupaten/kota.</p>
           </div>
 
-          <div class="project-info">
-            <span class="project-type">BUSINESS & DESIGN</span>
-            <h3>Molsum Dimsum Mozzarella</h3>
-            <p>
-              A website project created to introduce a food product
-              through an attractive digital presentation.
-            </p>
-            <a href="https://molsum-pamekasan.netlify.app/" target="_blank" rel="noopener noreferrer">
-              Visit Website ↗
-            </a>
+          <div class="achievement-card">
+            <div class="achievement-icon">✧</div>
+            <h3>Class Champion</h3>
+            <p>Academic achievement at school.</p>
           </div>
-        </article>
+
+          <div class="achievement-card">
+            <div class="achievement-icon">☆</div>
+            <h3>Best Student</h3>
+            <p>Recognition for learning and achievement.</p>
+          </div>
+
+        </div>
+
+        <p class="achievement-note">
+          Every achievement is a reminder to stay humble and keep improving.
+        </p>
 
       </div>
     </section>
 
-    <!-- DREAM -->
-    <section class="dream-section section">
-      <div class="dream-content">
-        <p class="eyebrow">A DREAM IN PROGRESS</p>
-        <h2>My Journey to <span>Medicine</span></h2>
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
 
-        <p>
-          Becoming a doctor is more than a dream. It is a goal that reminds
-          me to keep learning, stay disciplined, and prepare myself to
-          contribute to the lives of others.
-        </p>
+        <div class="section-heading">
+          <div class="eyebrow">CREATIVE WORKS</div>
+          <h2>Selected <span>Projects</span></h2>
+          <p>A collection of digital projects and creative experiences.</p>
+        </div>
 
-        <p class="dream-quote">
-          "Every great journey begins with the courage to take the first step."
-        </p>
+        <div class="project-grid">
 
-        <a href="#contact" class="btn btn-light">Let's Connect</a>
+          <article class="project-card">
+            <div class="project-cover personal">
+              <div>
+                <small>PERSONAL WEBSITE</small>
+                <h3>Qurrotul<br>A'yuni.</h3>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-category">WEB DEVELOPMENT</div>
+              <h3>Personal Website</h3>
+              <p>
+                A digital space to introduce myself, share my journey,
+                and present my interests and experiences.
+              </p>
+              <a href="https://yunaaa.my.id/" target="_blank"
+                 rel="noopener noreferrer" class="project-link">
+                Visit Website ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-cover molsum">
+              <div>
+                <small>FOOD & CREATIVE PROJECT</small>
+                <h3>MOLSUM<br><span style="font-size:16px">DIMSUM MOZZARELLA</span></h3>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-category">BUSINESS PROJECT</div>
+              <h3>Molsum Dimsum Mozzarella</h3>
+              <p>
+                A creative school business project combining product
+                ideas, branding, and digital promotion.
+              </p>
+              <a href="https://molsum-pamekasan.netlify.app/"
+                 target="_blank" rel="noopener noreferrer"
+                 class="project-link">
+                Visit Project ↗
+              </a>
+            </div>
+          </article>
+
+        </div>
       </div>
+    </section>
 
-      <div class="dream-symbol">
-        <span>✚</span>
-        <small>FUTURE<br>DOCTOR</small>
+    <!-- MEDICINE DREAM -->
+    <section class="section medicine" id="dream">
+      <div class="container medicine-grid">
+
+        <div>
+          <div class="eyebrow">A DREAM WORTH PURSUING</div>
+
+          <h2>My Journey to <span>Medicine</span></h2>
+
+          <p>
+            Becoming a doctor is more than a dream. It is a goal that
+            motivates me to keep learning, stay disciplined, and prepare
+            myself for the opportunities ahead.
+          </p>
+
+          <p>
+            I know that every meaningful journey begins with patience,
+            effort, and the courage to keep moving forward.
+          </p>
+
+          <p class="medicine-quote">
+            "One day, today's efforts will become tomorrow's story."
+          </p>
+
+          <a href="#contact" class="btn">Let's Connect</a>
+        </div>
+
+        <div class="medicine-symbol">✚</div>
+
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section contact-section" id="contact">
-      <div class="section-heading">
-        <p class="eyebrow">LET'S CONNECT</p>
-        <h2>Get In <span>Touch</span></h2>
-        <p>Thank you for visiting my personal website.</p>
-      </div>
+    <section class="section" id="contact">
+      <div class="container">
 
-      <div class="contact-card">
-        <div>
-          <span class="contact-icon">✉</span>
-          <h3>Have a question or an idea?</h3>
-          <p>Feel free to reach out through my email.</p>
+        <div class="section-heading">
+          <div class="eyebrow">LET'S CONNECT</div>
+          <h2>Get In <span>Touch</span></h2>
+          <p>Thank you for visiting my personal website.</p>
         </div>
 
-        <a href="mailto:qurratula949@gmail.com" class="btn btn-primary">
-          qurratula949@gmail.com ↗
-        </a>
+        <div class="contact-card">
+          <div>
+            <h3>Have a question or an idea?</h3>
+            <p>Feel free to reach out through my email.</p>
+          </div>
+
+          <a href="mailto:qurratula949@gmail.com" class="contact-email">
+            qurratula949@gmail.com ↗
+          </a>
+        </div>
+
       </div>
     </section>
 
   </main>
 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Q.A</div>
+    <p>Keep growing, keep learning, and keep believing.</p>
+    <p class="footer-copy">
+      © 2026 Qurrotul A'yuni. All Rights Reserved.
+    </p>
+  </footer>
+
   <!-- MUSIC PLAYER -->
-  <section class="music-player" aria-label="Music player">
-    <div class="music-cover">
-      <span>BE</span>
-      <small>BTS</small>
-    </div>
+  <div class="music-player">
+    <div class="music-disc">♫</div>
 
     <div class="music-details">
       <strong>Life Goes On</strong>
-      <span>BTS · BE</span>
-      <div class="music-status" id="musicStatus">Ready to play</div>
+      <small>BTS · BE</small>
     </div>
 
-    <button id="musicToggle" class="music-button" aria-label="Play music">
-      ▶
-    </button>
+    <button class="music-button" id="musicButton"
+            aria-label="Play music">▶</button>
+  </div>
 
-    <div class="youtube-player-wrap">
-      <div id="youtubePlayer"></div>
-    </div>
-  </section>
+  <div id="youtube-player"></div>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <a href="#home" class="footer-logo">Q.A</a>
-    <p>Designed with purpose by Qurrotul A'yuni.</p>
-    <span>© <span id="year"></span> All Rights Reserved.</span>
-  </footer>
-
-  <!-- JAVASCRIPT -->
   <script>
     // MOBILE NAVIGATION
     const menuToggle = document.getElementById("menuToggle");
-    const navMenu = document.getElementById("navMenu");
+    const navLinks = document.getElementById("navLinks");
 
     menuToggle.addEventListener("click", () => {
-      navMenu.classList.toggle("active");
+      navLinks.classList.toggle("show");
+      menuToggle.textContent =
+        navLinks.classList.contains("show") ? "×" : "☰";
     });
 
-    navMenu.querySelectorAll("a").forEach(link => {
+    document.querySelectorAll(".nav-links a").forEach(link => {
       link.addEventListener("click", () => {
-        navMenu.classList.remove("active");
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
       });
     });
 
-    // FOOTER YEAR
-    document.getElementById("year").textContent = new Date().getFullYear();
-
     // YOUTUBE MUSIC PLAYER
     let player;
-    let isPlaying = false;
     let playerReady = false;
+    let isPlaying = false;
 
-    const musicToggle = document.getElementById("musicToggle");
-    const musicStatus = document.getElementById("musicStatus");
-
-    // Load YouTube IFrame API
-    const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
-    document.body.appendChild(tag);
+    const musicButton = document.getElementById("musicButton");
 
     function onYouTubeIframeAPIReady() {
-      player = new YT.Player("youtubePlayer", {
-        height: "135",
-        width: "240",
+      player = new YT.Player("youtube-player", {
+        height: "1",
+        width: "1",
         videoId: "-5q5mZbe3V8",
         playerVars: {
-          playsinline: 1,
-          controls: 1,
-          rel: 0
+          autoplay: 0,
+          controls: 0,
+          playsinline: 1
         },
         events: {
-          onReady: function() {
+          onReady: function () {
             playerReady = true;
-            musicStatus.textContent = "Ready to play";
           },
-          onStateChange: function(event) {
+          onStateChange: function (event) {
             if (event.data === YT.PlayerState.PLAYING) {
               isPlaying = true;
-              musicToggle.textContent = "Ⅱ";
-              musicToggle.setAttribute("aria-label", "Pause music");
-              musicStatus.textContent = "Now playing";
+              musicButton.textContent = "Ⅱ";
             } else if (
               event.data === YT.PlayerState.PAUSED ||
               event.data === YT.PlayerState.ENDED
             ) {
               isPlaying = false;
-              musicToggle.textContent = "▶";
-              musicToggle.setAttribute("aria-label", "Play music");
-              musicStatus.textContent = "Paused";
+              musicButton.textContent = "▶";
             }
           }
         }
       });
     }
 
-    musicToggle.addEventListener("click", () => {
-      if (!playerReady || !player) {
-        musicStatus.textContent = "Loading player...";
+    musicButton.addEventListener("click", () => {
+      if (!playerReady) {
+        musicButton.textContent = "…";
         return;
       }
 
@@ -505,6 +1419,10 @@
         player.playVideo();
       }
     });
+
+    const youtubeScript = document.createElement("script");
+    youtubeScript.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(youtubeScript);
   </script>
 
 </body>
