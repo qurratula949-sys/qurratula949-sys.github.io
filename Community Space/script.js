@@ -1,26 +1,17 @@
-
 /* =========================================
    COMMUNITY SPACE - JAVASCRIPT
    ========================================= */
 
-// 1. MASUKKAN KONFIGURASI DI SINI
+// 1. KONFIGURASI SUPABASE DAN EMAILJS
 
 const CONFIG = {
-  SUPABASE_URL: "MASUKKAN_SUPABASE_PROJECT_URL",
-  SUPABASE_KEY: "MASUKKAN_SUPABASE_PUBLISHABLE_KEY",
-  ADMIN_UID: "MASUKKAN_UID_ADMIN",
+  SUPABASE_URL: "https://tomwqotioogqhmysyxnu.supabase.co/rest/v1/",
+  SUPABASE_KEY: "sb_publishable_VWjZkSS0f9Ce8gpiD52-Gg_9D9H2ae-",
+  ADMIN_UID: "aad5159b-b501-4e14-ad33-232766ae0a5f",
 
   EMAILJS_PUBLIC_KEY: "SMz2c_2tsUzmiV1Y5",
   EMAILJS_SERVICE_ID: "service_sd6n3xk",
   EMAILJS_TEMPLATE_ID: "template_dcp67vg"
-};
-
-  // UID admin dari Supabase Authentication
-  ADMIN_UID: "MASUKKAN_UID_ADMIN",
-
-  EMAILJS_PUBLIC_KEY: "MASUKKAN_EMAILJS_PUBLIC_KEY",
-  EMAILJS_SERVICE_ID: "MASUKKAN_EMAILJS_SERVICE_ID",
-  EMAILJS_TEMPLATE_ID: "MASUKKAN_EMAILJS_TEMPLATE_ID"
 };
 
 const configuredSupabase =
@@ -28,6 +19,7 @@ const configuredSupabase =
   !CONFIG.SUPABASE_URL.includes("MASUKKAN_") &&
   CONFIG.SUPABASE_KEY &&
   !CONFIG.SUPABASE_KEY.includes("MASUKKAN_");
+
 
 const db = configuredSupabase
   ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY)
