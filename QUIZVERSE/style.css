@@ -1,767 +1,1130 @@
-// ======================================
-// COMMUNITY ARCADE - GAME ENGINE
-// ======================================
+
+/* =========================================
+   COMMUNITY ARCADE
+   Complete Game Engine - Version 2
+========================================= */
 
 const container = document.getElementById("game-container");
 const title = document.getElementById("game-title");
 
 let cleanupGame = null;
 
-function openGame(game) {
-  if (cleanupGame) cleanupGame();
-  cleanupGame = null;
-
-  document.getElementById("play").scrollIntoView({
-    behavior: "smooth"
-  });
-
-  const games = {
+const gameList = {
     memory: ["Memory Match", memoryGame],
     quiz: ["Quiz Challenge", quizGame],
     tictactoe: ["Tic Tac Toe", ticTacToe],
     "2048": ["2048 Puzzle", puzzle2048],
     word: ["Word Search", wordSearch],
     snake: ["Snake Game", snakeGame]
-  };
+};
 
-  title.textContent = games[game][0];
-  games[game][1]();
+function openGame(name) {
+    if (!gameList[name]) return;
+
+    stopCurrentGame();
+
+    title.textContent = gameList[name][0];
+
+    gameList[name][1]();
+
+    document.getElementById("play").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function stopCurrentGame() {
+    if (typeof cleanupGame === "function") {
+        cleanupGame();
+    }
+
+    cleanupGame = null;
 }
 
 function closeGame() {
-  if (cleanupGame) cleanupGame();
-  cleanupGame = null;
-  title.textContent = "Select a game";
+    stopCurrentGame();
 
-  container.innerHTML = `
-    <div class="empty-state">
-      <div>🎮</div>
-      <h3>Your next adventure starts here.</h3>
-      <p>Select one of the six games above to begin.</p>
-    </div>
-  `;
+    title.textContent = "Select a game";
+
+    container.innerHTML = `
+        <div class="empty-state">
+            <div>🎮</div>
+            <h3>Your next adventure starts here.</h3>
+            <p>Select one of the six games above to begin.</p>
+        </div>
+    `;
 }
 
 function gameShell(html) {
-  container.innerHTML = `<div class="game-ui">${html}</div>`;
+    container.innerHTML = `
+        <div class="game-ui">
+            ${html}
+        </div>
+    `;
 }
 
 function actionButton(label, action) {
-  return `<button class="game-action" onclick="${action}">${label}</button>`;
+    return `
+        <button type="button" class="game-action" onclick="${action}">
+            ${label}
+        </button>
+    `;
 }
 
-// ======================================
-// 1. MEMORY MATCH
-// ======================================
+
+/* =========================================
+   1. MEMORY MATCH
+========================================= */
 
 function memoryGame() {
-  let icons = ["🍀","🚀","🎮","🌙","⭐","🎧","💎","🔥"];
-  let cards = [...icons, ...icons].sort(() => Math.random() - 0.5);
-  let first = null;
-  let locked = false;
-  let moves = 0;
-  let matched = 0;
-  let timer;
+    const icons = [
+        "🍀", "🚀", "🎮", "🌙",
+        "⭐", "🎧", "💎", "🔥"
+    ];
 
-  gameShell(`
-    <h3>Memory Match</h3>
-    <p>Find all matching pairs!</p>
-    <div class="score-line" id="memory-score">Moves: 0 | Pairs: 0/8</div>
-    <div class="game-board memory-board" id="memory-board"></div>
-    ${actionButton("↻ RESTART", "openGame('memory')")}
-  `);
+    let cards = [];
+    let first = null;
+    let locked = false;
+    let moves = 0;
+    let matched = 0;
+    let timer = null;
 
-  const board = document.getElementById("memory-board");
+    function shuffle(array) {
+        const result = [...array];
 
-  cards.forEach((icon, index) => {
-    const button = document.createElement("button");
-    button.className = "memory-card";
-    button.textContent = "?";
-
-    button.onclick = () => {
-      if (locked || button.classList.contains("matched") ||
-          button.classList.contains("open")) return;
-
-      button.textContent = icon;
-      button.classList.add("open");
-
-      if (first === null) {
-        first = { button, icon };
-        return;
-      }
-
-      moves++;
-      document.getElementById("memory-score").textContent =
-        `Moves: ${moves} | Pairs: ${matched}/8`;
-
-      if (first.icon === icon) {
-        first.button.classList.add("matched");
-        button.classList.add("matched");
-        first.button.classList.remove("open");
-        button.classList.remove("open");
-        first = null;
-        matched++;
-
-        document.getElementById("memory-score").textContent =
-          `Moves: ${moves} | Pairs: ${matched}/8`;
-
-        if (matched === 8) {
-          document.getElementById("memory-score").textContent =
-            `🎉 You won! Total moves: ${moves}`;
+        for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
         }
-      } else {
-        locked = true;
-        const previous = first.button;
+
+        return result;
+    }
+
+    function render() {
+        gameShell(`
+            <h3>Memory Match</h3>
+            <p>Find all matching pairs!</p>
+
+            <div class="score-line" id="memory-score">
+                Moves: 0 | Pairs: 0/8
+            </div>
+
+            <div class="game-board memory-board" id="memory-board"></div>
+
+            ${actionButton("↻ RESTART", "openGame('memory')")}
+        `);
+
+        const board = document.getElementById("memory-board");
+
+        cards.forEach((icon, index) => {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "memory-card";
+            button.textContent = "?";
+
+            button.addEventListener("click", () => {
+                if (
+                    locked ||
+                    button.classList.contains("matched") ||
+                    button.classList.contains("open")
+                ) return;
+
+                button.textContent = icon;
+                button.classList.add("open");
+
+                if (first === null) {
+                    first = { button, icon };
+                    return;
+                }
+
+                moves++;
+
+                if (first.icon === icon) {
+                    first.button.classList.add("matched");
+                    button.classList.add("matched");
+
+                    first.button.classList.remove("open");
+                    button.classList.remove("open");
+
+                    first = null;
+                    matched++;
+
+                    updateScore();
+
+                    if (matched === 8) {
+                        document.getElementById("memory-score").textContent =
+                            `🎉 You won! Total moves: ${moves}`;
+                    }
+
+                } else {
+                    locked = true;
+
+                    const previous = first.button;
+                    first = null;
+
+                    updateScore();
+
+                    timer = setTimeout(() => {
+                        previous.textContent = "?";
+                        button.textContent = "?";
+
+                        previous.classList.remove("open");
+                        button.classList.remove("open");
+
+                        locked = false;
+                    }, 850);
+                }
+            });
+
+            board.appendChild(button);
+        });
+    }
+
+    function updateScore() {
+        const score = document.getElementById("memory-score");
+
+        if (score) {
+            score.textContent =
+                `Moves: ${moves} | Pairs: ${matched}/8`;
+        }
+    }
+
+    function start() {
+        cards = shuffle([...icons, ...icons]);
         first = null;
+        locked = false;
+        moves = 0;
+        matched = 0;
 
-        timer = setTimeout(() => {
-          previous.textContent = "?";
-          button.textContent = "?";
-          previous.classList.remove("open");
-          button.classList.remove("open");
-          locked = false;
-        }, 850);
-      }
+        render();
+    }
+
+    start();
+
+    cleanupGame = () => {
+        clearTimeout(timer);
     };
-
-    board.appendChild(button);
-  });
-
-  cleanupGame = () => clearTimeout(timer);
 }
 
-// ======================================
-// 2. QUIZ CHALLENGE
-// ======================================
+
+/* =========================================
+   2. QUIZ CHALLENGE
+========================================= */
 
 function quizGame() {
-  const questions = [
-    {
-      q: "What is the largest planet in our solar system?",
-      a: ["Earth", "Jupiter", "Mars", "Venus"],
-      correct: 1
-    },
-    {
-      q: "How many continents are there?",
-      a: ["Five", "Six", "Seven", "Eight"],
-      correct: 2
-    },
-    {
-      q: "What is the capital of Japan?",
-      a: ["Seoul", "Tokyo", "Beijing", "Bangkok"],
-      correct: 1
-    },
-    {
-      q: "Which gas do plants absorb?",
-      a: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
-      correct: 2
-    },
-    {
-      q: "What is 12 × 8?",
-      a: ["86", "96", "108", "88"],
-      correct: 1
-    },
-    {
-      q: "Which is the smallest prime number?",
-      a: ["0", "1", "2", "3"],
-      correct: 2
-    },
-    {
-      q: "Which ocean is the largest?",
-      a: ["Atlantic", "Indian", "Arctic", "Pacific"],
-      correct: 3
-    },
-    {
-      q: "What is the chemical symbol for water?",
-      a: ["CO2", "H2O", "O2", "NaCl"],
-      correct: 1
-    }
-  ];
+    const questions = [
+        {
+            q: "What is the largest planet in our solar system?",
+            a: ["Earth", "Jupiter", "Mars", "Venus"],
+            correct: 1
+        },
+        {
+            q: "How many continents are there?",
+            a: ["Five", "Six", "Seven", "Eight"],
+            correct: 2
+        },
+        {
+            q: "What is the capital of Japan?",
+            a: ["Seoul", "Tokyo", "Beijing", "Bangkok"],
+            correct: 1
+        },
+        {
+            q: "Which gas do plants absorb?",
+            a: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"],
+            correct: 2
+        },
+        {
+            q: "What is 12 × 8?",
+            a: ["86", "96", "108", "88"],
+            correct: 1
+        },
+        {
+            q: "Which is the smallest prime number?",
+            a: ["0", "1", "2", "3"],
+            correct: 2
+        },
+        {
+            q: "Which ocean is the largest?",
+            a: ["Atlantic", "Indian", "Arctic", "Pacific"],
+            correct: 3
+        },
+        {
+            q: "What is the chemical symbol for water?",
+            a: ["CO2", "H2O", "O2", "NaCl"],
+            correct: 1
+        }
+    ];
 
-  let current = 0;
-  let score = 0;
-  let answered = false;
+    let current = 0;
+    let score = 0;
+    let answered = false;
+    let quizQuestions = [];
 
-  questions.sort(() => Math.random() - 0.5);
+    function render() {
+        if (current >= quizQuestions.length) {
+            gameShell(`
+                <h3>Quiz Completed! 🎉</h3>
+                <p>Your final score</p>
 
-  function render() {
-    if (current >= questions.length) {
-      gameShell(`
-        <h3>Quiz Completed! 🎉</h3>
-        <p>Your final score</p>
-        <div class="score-line" style="font-size:35px">
-          ${score} / ${questions.length}
-        </div>
-        <p>${score >= 6 ? "Excellent work!" : "Good effort! Try again!"}</p>
-        ${actionButton("PLAY AGAIN", "openGame('quiz')")}
-      `);
-      return;
-    }
+                <div class="score-line" style="font-size:35px">
+                    ${score} / ${quizQuestions.length}
+                </div>
 
-    answered = false;
-    const q = questions[current];
+                <p>
+                    ${score >= 6
+                        ? "Excellent work!"
+                        : "Good effort! Try again!"}
+                </p>
 
-    gameShell(`
-      <h3>Quiz Challenge</h3>
-      <p>Question ${current + 1} of ${questions.length}</p>
-      <div class="score-line">Score: ${score}</div>
-      <h3>${q.q}</h3>
-      <div class="quiz-options" id="quiz-options"></div>
-      <p id="quiz-feedback"></p>
-      <button class="game-action" id="quiz-next" style="display:none">
-        NEXT QUESTION →
-      </button>
-    `);
+                ${actionButton("PLAY AGAIN", "openGame('quiz')")}
+            `);
 
-    const options = document.getElementById("quiz-options");
+            return;
+        }
 
-    q.a.forEach((answer, index) => {
-      const button = document.createElement("button");
-      button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+        answered = false;
 
-      button.onclick = () => {
-        if (answered) return;
-        answered = true;
+        const q = quizQuestions[current];
 
-        const correct = index === q.correct;
-        if (correct) score++;
+        gameShell(`
+            <h3>Quiz Challenge</h3>
 
-        [...options.children].forEach((b, i) => {
-          b.disabled = true;
-          if (i === q.correct) {
-            b.style.borderColor = "#46d6a0";
-          }
+            <p>
+                Question ${current + 1} of ${quizQuestions.length}
+            </p>
+
+            <div class="score-line">
+                Score: ${score}
+            </div>
+
+            <h3>${q.q}</h3>
+
+            <div class="quiz-options" id="quiz-options"></div>
+
+            <p id="quiz-feedback"></p>
+
+            <button
+                type="button"
+                class="game-action"
+                id="quiz-next"
+                style="display:none"
+            >
+                NEXT QUESTION →
+            </button>
+        `);
+
+        const options = document.getElementById("quiz-options");
+
+        q.a.forEach((answer, index) => {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent =
+                `${String.fromCharCode(65 + index)}. ${answer}`;
+
+            button.addEventListener("click", () => {
+                if (answered) return;
+
+                answered = true;
+
+                const correct = index === q.correct;
+
+                if (correct) score++;
+
+                [...options.children].forEach((item, i) => {
+                    item.disabled = true;
+
+                    if (i === q.correct) {
+                        item.style.borderColor = "#46d6a0";
+                        item.style.background = "#183b32";
+                    } else if (i === index && !correct) {
+                        item.style.borderColor = "#ed7188";
+                    }
+                });
+
+                document.getElementById("quiz-feedback").textContent =
+                    correct
+                        ? "✓ Correct answer!"
+                        : `✗ Correct answer: ${q.a[q.correct]}`;
+
+                const next = document.getElementById("quiz-next");
+
+                next.style.display = "inline-block";
+
+                next.onclick = () => {
+                    current++;
+                    render();
+                };
+            });
+
+            options.appendChild(button);
         });
+    }
 
-        document.getElementById("quiz-feedback").textContent =
-          correct ? "✓ Correct answer!" :
-          `✗ Correct answer: ${q.a[q.correct]}`;
-
-        document.getElementById("quiz-next").style.display = "inline-block";
-        document.getElementById("quiz-next").onclick = () => {
-          current++;
-          render();
-        };
-      };
-
-      options.appendChild(button);
-    });
-  }
-
-  render();
-}
-
-// ======================================
-// 3. TIC TAC TOE
-// ======================================
-
-function ticTacToe() {
-  let board = Array(9).fill("");
-  let current = "X";
-  let finished = false;
-
-  const wins = [
-    [0,1,2], [3,4,5], [6,7,8],
-    [0,3,6], [1,4,7], [2,5,8],
-    [0,4,8], [2,4,6]
-  ];
-
-  function render() {
-    gameShell(`
-      <h3>Tic Tac Toe</h3>
-      <p id="tic-status">Player ${current}'s turn</p>
-      <div class="game-board tic-board" id="tic-board"></div>
-      ${actionButton("↻ RESTART", "openGame('tictactoe')")}
-    `);
-
-    const grid = document.getElementById("tic-board");
-
-    board.forEach((value, i) => {
-      const cell = document.createElement("button");
-      cell.className = "tic-cell";
-      cell.textContent = value;
-
-      cell.onclick = () => {
-        if (value || finished) return;
-
-        board[i] = current;
-
-        const winningLine = wins.find(line =>
-          line.every(index => board[index] === current)
+    function start() {
+        quizQuestions = [...questions].sort(
+            () => Math.random() - 0.5
         );
 
-        if (winningLine) {
-          finished = true;
-          render();
-          document.getElementById("tic-status").textContent =
-            `🎉 Player ${current} wins!`;
-          return;
-        }
+        current = 0;
+        score = 0;
 
-        if (board.every(Boolean)) {
-          finished = true;
-          render();
-          document.getElementById("tic-status").textContent =
-            "It's a draw!";
-          return;
-        }
-
-        current = current === "X" ? "O" : "X";
         render();
-      };
+    }
 
-      grid.appendChild(cell);
-    });
-  }
-
-  render();
+    start();
 }
 
-// ======================================
-// 4. 2048 PUZZLE
-// ======================================
+
+/* =========================================
+   3. TIC TAC TOE
+========================================= */
+
+function ticTacToe() {
+    let board = Array(9).fill("");
+    let current = "X";
+    let finished = false;
+
+    const wins = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+    ];
+
+    function getResult() {
+        for (const line of wins) {
+            if (
+                board[line[0]] &&
+                board[line[0]] === board[line[1]] &&
+                board[line[1]] === board[line[2]]
+            ) {
+                return board[line[0]];
+            }
+        }
+
+        if (board.every(Boolean)) return "draw";
+
+        return null;
+    }
+
+    function render() {
+        const result = getResult();
+
+        if (result === "draw") {
+            finished = true;
+        } else if (result) {
+            finished = true;
+        }
+
+        let status = "Player " + current + "'s turn";
+
+        if (result === "draw") {
+            status = "It's a draw! 🤝";
+        } else if (result) {
+            status = "🎉 Player " + result + " wins!";
+        }
+
+        gameShell(`
+            <h3>Tic Tac Toe</h3>
+
+            <p id="tic-status">${status}</p>
+
+            <div class="game-board tic-board" id="tic-board"></div>
+
+            ${actionButton("↻ RESTART", "openGame('tictactoe')")}
+        `);
+
+        const grid = document.getElementById("tic-board");
+
+        board.forEach((value, index) => {
+            const cell = document.createElement("button");
+
+            cell.type = "button";
+            cell.className = "tic-cell";
+            cell.textContent = value;
+
+            if (value === "O") {
+                cell.style.color = "#60a5fa";
+            }
+
+            cell.disabled = Boolean(value) || finished;
+
+            cell.addEventListener("click", () => {
+                if (board[index] || finished) return;
+
+                board[index] = current;
+
+                const winner = getResult();
+
+                if (!winner) {
+                    current = current === "X" ? "O" : "X";
+                }
+
+                render();
+            });
+
+            grid.appendChild(cell);
+        });
+    }
+
+    render();
+}
+
+
+/* =========================================
+   4. 2048 PUZZLE
+========================================= */
 
 function puzzle2048() {
-  let board = Array(16).fill(0);
-  let score = 0;
-  let ended = false;
+    let board = Array(16).fill(0);
+    let score = 0;
+    let ended = false;
 
-  function addTile() {
-    const empty = board
-      .map((v, i) => v === 0 ? i : -1)
-      .filter(i => i !== -1);
+    function addTile() {
+        const empty = board
+            .map((value, index) => value === 0 ? index : -1)
+            .filter(index => index !== -1);
 
-    if (!empty.length) return;
+        if (!empty.length) return;
 
-    const index = empty[Math.floor(Math.random() * empty.length)];
-    board[index] = Math.random() < 0.9 ? 2 : 4;
-  }
+        const index = empty[
+            Math.floor(Math.random() * empty.length)
+        ];
 
-  function draw() {
-    gameShell(`
-      <h3>2048 Puzzle</h3>
-      <p>Use arrow keys or the buttons below to combine numbers.</p>
-      <div class="score-line" id="puzzle-score">Score: ${score}</div>
-      <div class="game-board number-board" id="number-board"></div>
-      <div class="snake-controls">
-        <button class="empty">·</button>
-        <button onclick="move2048('up')">↑</button>
-        <button class="empty">·</button>
-        <button onclick="move2048('left')">←</button>
-        <button onclick="move2048('down')">↓</button>
-        <button onclick="move2048('right')">→</button>
-      </div>
-      <p id="puzzle-status"></p>
-      ${actionButton("↻ RESTART", "openGame('2048')")}
-    `);
-
-    const grid = document.getElementById("number-board");
-
-    board.forEach(value => {
-      const cell = document.createElement("div");
-      cell.className = "number-cell";
-      cell.dataset.value = value;
-      cell.textContent = value || "";
-      grid.appendChild(cell);
-    });
-  }
-
-  function slide(line) {
-    let arr = line.filter(v => v !== 0);
-
-    for (let i = 0; i < arr.length - 1; i++) {
-      if (arr[i] === arr[i + 1]) {
-        arr[i] *= 2;
-        score += arr[i];
-        arr.splice(i + 1, 1);
-      }
+        board[index] = Math.random() < 0.9 ? 2 : 4;
     }
 
-    while (arr.length < 4) arr.push(0);
-    return arr;
-  }
+    function slide(line) {
+        let values = line.filter(value => value !== 0);
 
-  function move(direction) {
-    if (ended) return;
-
-    const old = [...board];
-
-    for (let i = 0; i < 4; i++) {
-      let line = [];
-
-      for (let j = 0; j < 4; j++) {
-        const index = direction === "left" || direction === "right"
-          ? i * 4 + (direction === "left" ? j : 3 - j)
-          : (direction === "up" ? j : 3 - j) * 4 + i;
-
-        line.push(board[index]);
-      }
-
-      const result = slide(line);
-
-      for (let j = 0; j < 4; j++) {
-        const index = direction === "left" || direction === "right"
-          ? i * 4 + (direction === "left" ? j : 3 - j)
-          : (direction === "up" ? j : 3 - j) * 4 + i;
-
-        board[index] = result[j];
-      }
-    }
-
-    if (old.every((v, i) => v === board[i])) return;
-
-    if (board.includes(2048)) {
-      ended = true;
-    } else {
-      addTile();
-    }
-
-    draw();
-
-    if (ended) {
-      document.getElementById("puzzle-status").textContent =
-        "🎉 You reached 2048!";
-    } else if (!hasMoves()) {
-      ended = true;
-      document.getElementById("puzzle-status").textContent =
-        "Game over! Try again.";
-    }
-  }
-
-  function hasMoves() {
-    for (let i = 0; i < 16; i++) {
-      if (!board[i]) return true;
-      if (i % 4 < 3 && board[i] === board[i + 1]) return true;
-      if (i < 12 && board[i] === board[i + 4]) return true;
-    }
-    return false;
-  }
-
-  window.move2048 = move;
-
-  board = Array(16).fill(0);
-  score = 0;
-  ended = false;
-  addTile();
-  addTile();
-  draw();
-
-  function keyboard(e) {
-    const map = {
-      ArrowLeft: "left",
-      ArrowRight: "right",
-      ArrowUp: "up",
-      ArrowDown: "down"
-    };
-
-    if (map[e.key]) {
-      e.preventDefault();
-      move(map[e.key]);
-    }
-  }
-
-  document.addEventListener("keydown", keyboard);
-
-  cleanupGame = () => {
-    document.removeEventListener("keydown", keyboard);
-  };
-}
-
-// ======================================
-// 5. WORD SEARCH
-// ======================================
-
-function wordSearch() {
-  const size = 8;
-  const words = ["GAME", "PLAY", "STAR", "CODE", "MOON"];
-  let grid = Array.from({length: size}, () =>
-    Array.from({length: size}, () =>
-      String.fromCharCode(65 + Math.floor(Math.random() * 26))
-    )
-  );
-
-  const placements = [];
-  const found = new Set();
-  let selected = [];
-
-  words.forEach(word => {
-    let placed = false;
-
-    for (let attempt = 0; attempt < 100 && !placed; attempt++) {
-      const row = Math.floor(Math.random() * size);
-      const col = Math.floor(Math.random() * (size - word.length + 1));
-      const cells = [];
-
-      let available = true;
-
-      for (let i = 0; i < word.length; i++) {
-        if (placements.some(p => p.row === row && p.col === col + i)) {
-          available = false;
-          break;
-        }
-        cells.push({row, col: col + i});
-      }
-
-      if (available) {
-        cells.forEach((cell, i) => {
-          grid[cell.row][cell.col] = word[i];
-          placements.push(cell);
-        });
-        placed = true;
-      }
-    }
-  });
-
-  function draw() {
-    gameShell(`
-      <h3>Word Search</h3>
-      <p>Tap letters in order to discover the hidden words.</p>
-      <div class="score-line" id="word-score">
-        Found: ${found.size}/${words.length}
-      </div>
-      <p>Words: ${words.map(w => found.has(w) ? "✓ " + w : w).join(" · ")}</p>
-      <div class="game-board word-board" id="word-board"></div>
-      <p id="word-feedback">Selected: -</p>
-      <button class="game-action" id="word-clear">CLEAR SELECTION</button>
-      <button class="game-action" id="word-reset">NEW PUZZLE</button>
-    `);
-
-    const board = document.getElementById("word-board");
-
-    grid.forEach((row, r) => {
-      row.forEach((letter, c) => {
-        const button = document.createElement("button");
-        button.className = "word-cell";
-        button.textContent = letter;
-
-        const key = `${r}-${c}`;
-
-        if (selected.some(cell => cell.key === key)) {
-          button.classList.add("selected");
-        }
-
-        button.onclick = () => {
-          if (found.size === words.length) return;
-          if (selected.some(cell => cell.key === key)) return;
-
-          selected.push({key, letter});
-          const text = selected.map(cell => cell.letter).join("");
-
-          document.getElementById("word-feedback").textContent =
-            `Selected: ${text}`;
-
-          if (words.includes(text) && !found.has(text)) {
-            found.add(text);
-            selected.forEach(cell => {
-              const [rr, cc] = cell.key.split("-").map(Number);
-              const target = board.children[rr * size + cc];
-              target.classList.add("found");
-              target.classList.remove("selected");
-            });
-            selected = [];
-
-            document.getElementById("word-score").textContent =
-              `Found: ${found.size}/${words.length}`;
-
-            if (found.size === words.length) {
-              document.getElementById("word-feedback").textContent =
-                "🎉 All words found!";
-            } else {
-              document.getElementById("word-feedback").textContent =
-                "✓ Word found! Keep going.";
+        for (let i = 0; i < values.length - 1; i++) {
+            if (values[i] === values[i + 1]) {
+                values[i] *= 2;
+                score += values[i];
+                values.splice(i + 1, 1);
             }
-            return;
-          }
+        }
 
-          if (!words.some(word => word.startsWith(text))) {
-            selected = [];
-            document.getElementById("word-feedback").textContent =
-              "Not a word. Try again!";
-            draw();
-          } else {
-            draw();
-          }
+        while (values.length < 4) {
+            values.push(0);
+        }
+
+        return values;
+    }
+
+    function hasMoves() {
+        for (let i = 0; i < 16; i++) {
+            if (board[i] === 0) return true;
+
+            if (i % 4 < 3 && board[i] === board[i + 1]) {
+                return true;
+            }
+
+            if (i < 12 && board[i] === board[i + 4]) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    function draw() {
+        gameShell(`
+            <h3>2048 Puzzle</h3>
+
+            <p>
+                Use arrow keys or the buttons below to combine numbers.
+            </p>
+
+            <div class="score-line">
+                Score: ${score}
+            </div>
+
+            <div class="game-board number-board" id="number-board"></div>
+
+            <div class="snake-controls">
+                <button class="empty">·</button>
+                <button data-direction="up">↑</button>
+                <button class="empty">·</button>
+
+                <button data-direction="left">←</button>
+                <button data-direction="down">↓</button>
+                <button data-direction="right">→</button>
+            </div>
+
+            <p id="puzzle-status">
+                ${ended ? "Game over!" : "Keep combining the numbers!"}
+            </p>
+
+            ${actionButton("↻ RESTART", "openGame('2048')")}
+        `);
+
+        const grid = document.getElementById("number-board");
+
+        board.forEach(value => {
+            const cell = document.createElement("div");
+
+            cell.className = "number-cell";
+            cell.dataset.value = value;
+            cell.textContent = value || "";
+
+            grid.appendChild(cell);
+        });
+
+        document.querySelectorAll("[data-direction]").forEach(button => {
+            button.addEventListener("click", () => {
+                move(button.dataset.direction);
+            });
+        });
+    }
+
+    function move(direction) {
+        if (ended) return;
+
+        const old = [...board];
+
+        for (let i = 0; i < 4; i++) {
+            let line = [];
+
+            for (let j = 0; j < 4; j++) {
+                let index;
+
+                if (direction === "left" || direction === "right") {
+                    index = i * 4 +
+                        (direction === "left" ? j : 3 - j);
+                } else {
+                    index = (direction === "up" ? j : 3 - j) * 4 + i;
+                }
+
+                line.push(board[index]);
+            }
+
+            const result = slide(line);
+
+            for (let j = 0; j < 4; j++) {
+                let index;
+
+                if (direction === "left" || direction === "right") {
+                    index = i * 4 +
+                        (direction === "left" ? j : 3 - j);
+                } else {
+                    index = (direction === "up" ? j : 3 - j) * 4 + i;
+                }
+
+                board[index] = result[j];
+            }
+        }
+
+        const changed = old.some(
+            (value, index) => value !== board[index]
+        );
+
+        if (!changed) return;
+
+        if (board.includes(2048)) {
+            ended = true;
+        } else {
+            addTile();
+
+            if (!hasMoves()) {
+                ended = true;
+            }
+        }
+
+        draw();
+
+        if (ended) {
+            document.getElementById("puzzle-status").textContent =
+                board.includes(2048)
+                    ? "🎉 Congratulations! You reached 2048!"
+                    : "Game over! Try again.";
+        }
+    }
+
+    function keyboard(event) {
+        const directions = {
+            ArrowLeft: "left",
+            ArrowRight: "right",
+            ArrowUp: "up",
+            ArrowDown: "down"
         };
 
-        board.appendChild(button);
-      });
-    });
+        if (directions[event.key]) {
+            event.preventDefault();
+            move(directions[event.key]);
+        }
+    }
 
-    document.getElementById("word-clear").onclick = () => {
-      selected = [];
-      draw();
+    function start() {
+        board = Array(16).fill(0);
+        score = 0;
+        ended = false;
+
+        addTile();
+        addTile();
+
+        draw();
+    }
+
+    document.addEventListener("keydown", keyboard);
+
+    start();
+
+    cleanupGame = () => {
+        document.removeEventListener("keydown", keyboard);
     };
-
-    document.getElementById("word-reset").onclick = () => {
-      openGame("word");
-    };
-  }
-
-  draw();
 }
 
-// ======================================
-// 6. SNAKE GAME
-// ======================================
+
+/* =========================================
+   5. WORD SEARCH
+========================================= */
+
+function wordSearch() {
+    const size = 8;
+    const words = ["GAME", "PLAY", "STAR", "CODE", "MOON"];
+
+    let grid = [];
+    let found = new Set();
+    let selected = [];
+    let solution = {};
+
+    function generate() {
+        grid = Array.from({ length: size }, () =>
+            Array.from({ length: size }, () =>
+                String.fromCharCode(65 + Math.floor(Math.random() * 26))
+            )
+        );
+
+        solution = {};
+        found = new Set();
+        selected = [];
+
+        words.forEach(word => {
+            let placed = false;
+
+            for (let attempt = 0; attempt < 200 && !placed; attempt++) {
+                const row = Math.floor(Math.random() * size);
+                const col = Math.floor(
+                    Math.random() * (size - word.length + 1)
+                );
+
+                const cells = [];
+
+                for (let i = 0; i < word.length; i++) {
+                    cells.push(`${row}-${col + i}`);
+                }
+
+                const overlaps = Object.values(solution).some(
+                    existing => existing.some(key => cells.includes(key))
+                );
+
+                if (!overlaps) {
+                    for (let i = 0; i < word.length; i++) {
+                        grid[row][col + i] = word[i];
+                    }
+
+                    solution[word] = cells;
+                    placed = true;
+                }
+            }
+        });
+    }
+
+    function render() {
+        gameShell(`
+            <h3>Word Search</h3>
+
+            <p>Tap letters in order to discover the hidden words.</p>
+
+            <div class="score-line" id="word-score">
+                Found: ${found.size}/${words.length}
+            </div>
+
+            <p id="word-list">
+                ${words.map(word =>
+                    found.has(word) ? "✓ " + word : word
+                ).join(" · ")}
+            </p>
+
+            <div class="game-board word-board" id="word-board"></div>
+
+            <p id="word-feedback">
+                Select letters to find a word.
+            </p>
+
+            <button type="button" class="game-action" id="word-clear">
+                CLEAR SELECTION
+            </button>
+
+            <button type="button" class="game-action" id="word-reset">
+                NEW PUZZLE
+            </button>
+        `);
+
+        const board = document.getElementById("word-board");
+
+        grid.forEach((row, r) => {
+            row.forEach((letter, c) => {
+                const button = document.createElement("button");
+                const key = `${r}-${c}`;
+
+                button.type = "button";
+                button.className = "word-cell";
+                button.textContent = letter;
+
+                const alreadyFound = Object.entries(solution).some(
+                    ([word, cells]) =>
+                        found.has(word) && cells.includes(key)
+                );
+
+                if (alreadyFound) {
+                    button.classList.add("found");
+                }
+
+                if (selected.includes(key)) {
+                    button.classList.add("selected");
+                }
+
+                button.addEventListener("click", () => {
+                    if (found.size === words.length) return;
+                    if (alreadyFound) return;
+
+                    if (selected.includes(key)) return;
+
+                    selected.push(key);
+
+                    const text = selected.map(item => {
+                        const [rr, cc] = item.split("-").map(Number);
+                        return grid[rr][cc];
+                    }).join("");
+
+                    const feedback = document.getElementById("word-feedback");
+
+                    feedback.textContent = "Selected: " + text;
+
+                    const matchingWord = words.find(
+                        word => word === text && !found.has(word)
+                    );
+
+                    if (matchingWord) {
+                        found.add(matchingWord);
+                        selected = [];
+
+                        if (found.size === words.length) {
+                            feedback.textContent = "🎉 All words found!";
+                        } else {
+                            feedback.textContent = "✓ Word found! Keep going.";
+                        }
+
+                        render();
+                        return;
+                    }
+
+                    const possible = words.some(
+                        word => !found.has(word) && word.startsWith(text)
+                    );
+
+                    if (!possible) {
+                        selected = [];
+                        feedback.textContent = "Not a word. Try again!";
+                    }
+
+                    render();
+                });
+
+                board.appendChild(button);
+            });
+        });
+
+        document.getElementById("word-clear").onclick = () => {
+            selected = [];
+            render();
+        };
+
+        document.getElementById("word-reset").onclick = () => {
+            start();
+        };
+    }
+
+    function start() {
+        generate();
+        render();
+    }
+
+    start();
+}
+
+
+/* =========================================
+   6. SNAKE GAME
+========================================= */
 
 function snakeGame() {
-  const cell = 18;
-  const size = 20;
-  let snake = [{x: 10, y: 10}];
-  let food = makeFood();
-  let direction = {x: 1, y: 0};
-  let nextDirection = {x: 1, y: 0};
-  let score = 0;
-  let running = false;
-  let over = false;
-  let timer = null;
+    const cell = 18;
+    const size = 20;
 
-  gameShell(`
-    <h3>Snake Game</h3>
-    <p>Use arrow keys or the direction buttons.</p>
-    <div class="score-line" id="snake-score">Score: 0</div>
-    <canvas class="snake-canvas" id="snake-canvas"
-      width="${cell * size}" height="${cell * size}"></canvas>
-    <p id="snake-status">Press START to play.</p>
-    <button class="game-action" id="snake-start">START GAME</button>
-    <div class="snake-controls">
-      <button class="empty">·</button>
-      <button onclick="snakeDirection('up')">↑</button>
-      <button class="empty">·</button>
-      <button onclick="snakeDirection('left')">←</button>
-      <button onclick="snakeDirection('down')">↓</button>
-      <button onclick="snakeDirection('right')">→</button>
-    </div>
-  `);
+    let snake = [];
+    let food = null;
+    let direction = { x: 1, y: 0 };
+    let nextDirection = { x: 1, y: 0 };
 
-  const canvas = document.getElementById("snake-canvas");
-  const ctx = canvas.getContext("2d");
+    let score = 0;
+    let running = false;
+    let timer = null;
 
-  function makeFood() {
-    return {
-      x: Math.floor(Math.random() * size),
-      y: Math.floor(Math.random() * size)
-    };
-  }
+    gameShell(`
+        <h3>Snake Game</h3>
 
-  function draw() {
-    ctx.fillStyle = "#080b13";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+        <p>Use arrow keys or the direction buttons.</p>
 
-    ctx.fillStyle = "#ff7e9e";
-    ctx.beginPath();
-    ctx.arc(
-      food.x * cell + cell / 2,
-      food.y * cell + cell / 2,
-      cell / 3,
-      0,
-      Math.PI * 2
-    );
-    ctx.fill();
+        <div class="score-line" id="snake-score">
+            Score: 0
+        </div>
 
-    snake.forEach((part, i) => {
-      ctx.fillStyle = i === 0 ? "#a78bfa" : "#6552a1";
-      ctx.fillRect(
-        part.x * cell + 2,
-        part.y * cell + 2,
-        cell - 4,
-        cell - 4
-      );
+        <canvas
+            class="snake-canvas"
+            id="snake-canvas"
+            width="${cell * size}"
+            height="${cell * size}"
+        ></canvas>
+
+        <p id="snake-status">
+            Press START to play.
+        </p>
+
+        <button type="button" class="game-action" id="snake-start">
+            START GAME
+        </button>
+
+        <div class="snake-controls">
+            <button class="empty">·</button>
+            <button data-snake-direction="up">↑</button>
+            <button class="empty">·</button>
+
+            <button data-snake-direction="left">←</button>
+            <button data-snake-direction="down">↓</button>
+            <button data-snake-direction="right">→</button>
+        </div>
+    `);
+
+    const canvas = document.getElementById("snake-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function makeFood() {
+        let position;
+
+        do {
+            position = {
+                x: Math.floor(Math.random() * size),
+                y: Math.floor(Math.random() * size)
+            };
+        } while (
+            snake.some(part =>
+                part.x === position.x && part.y === position.y
+            )
+        );
+
+        return position;
+    }
+
+    function draw() {
+        ctx.fillStyle = "#080b13";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Grid
+        ctx.strokeStyle = "rgba(255,255,255,0.035)";
+
+        for (let i = 0; i <= size; i++) {
+            ctx.beginPath();
+            ctx.moveTo(i * cell, 0);
+            ctx.lineTo(i * cell, canvas.height);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, i * cell);
+            ctx.lineTo(canvas.width, i * cell);
+            ctx.stroke();
+        }
+
+        // Food
+        if (food) {
+            ctx.fillStyle = "#ff7e9e";
+            ctx.beginPath();
+
+            ctx.arc(
+                food.x * cell + cell / 2,
+                food.y * cell + cell / 2,
+                cell / 3,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+        }
+
+        // Snake
+        snake.forEach((part, index) => {
+            ctx.fillStyle = index === 0 ? "#c4b5fd" : "#8064cf";
+
+            ctx.fillRect(
+                part.x * cell + 2,
+                part.y * cell + 2,
+                cell - 4,
+                cell - 4
+            );
+        });
+    }
+
+    function setDirection(name) {
+        const directions = {
+            up: { x: 0, y: -1 },
+            down: { x: 0, y: 1 },
+            left: { x: -1, y: 0 },
+            right: { x: 1, y: 0 }
+        };
+
+        const next = directions[name];
+
+        if (!next || !running) return;
+
+        // Prevent reversing direction
+        if (
+            next.x === -direction.x &&
+            next.y === -direction.y
+        ) return;
+
+        nextDirection = next;
+    }
+
+    function tick() {
+        direction = nextDirection;
+
+        const head = {
+            x: snake[0].x + direction.x,
+            y: snake[0].y + direction.y
+        };
+
+        const ate = head.x === food.x && head.y === food.y;
+
+        const body = ate ? snake : snake.slice(0, -1);
+
+        const hitWall =
+            head.x < 0 ||
+            head.x >= size ||
+            head.y < 0 ||
+            head.y >= size;
+
+        const hitBody = body.some(
+            part => part.x === head.x && part.y === head.y
+        );
+
+        if (hitWall || hitBody) {
+            running = false;
+            clearInterval(timer);
+            timer = null;
+
+            document.getElementById("snake-status").textContent =
+                "Game over! Your score: " + score;
+
+            return;
+        }
+
+        snake.unshift(head);
+
+        if (ate) {
+            score++;
+
+            if (snake.length === size * size) {
+                running = false;
+                clearInterval(timer);
+                timer = null;
+
+                document.getElementById("snake-score").textContent =
+                    "Score: " + score;
+
+                document.getElementById("snake-status").textContent =
+                    "🎉 Amazing! You filled the entire board!";
+
+                draw();
+                return;
+            }
+
+            food = makeFood();
+
+            document.getElementById("snake-score").textContent =
+                "Score: " + score;
+
+        } else {
+            snake.pop();
+        }
+
+        draw();
+    }
+
+    function start() {
+        clearInterval(timer);
+
+        snake = [
+            { x: 10, y: 10 },
+            { x: 9, y: 10 },
+            { x: 8, y: 10 }
+        ];
+
+        direction = { x: 1, y: 0 };
+        nextDirection = { x: 1, y: 0 };
+
+        score = 0;
+        running = true;
+
+        food = makeFood();
+
+        document.getElementById("snake-score").textContent = "Score: 0";
+        document.getElementById("snake-status").textContent = "Good luck!";
+
+        draw();
+
+        timer = setInterval(tick, 130);
+    }
+
+    function keyboard(event) {
+        const map = {
+            ArrowUp: "up",
+            ArrowDown: "down",
+            ArrowLeft: "left",
+            ArrowRight: "right"
+        };
+
+        if (map[event.key]) {
+            event.preventDefault();
+            setDirection(map[event.key]);
+        }
+    }
+
+    document.addEventListener("keydown", keyboard);
+
+    document.querySelectorAll("[data-snake-direction]").forEach(button => {
+        button.addEventListener("click", () => {
+            setDirection(button.dataset.snakeDirection);
+        });
     });
-  }
 
-  function tick() {
-    direction = nextDirection;
+    document.getElementById("snake-start").addEventListener("click", start);
 
-    const head = {
-      x: snake[0].x + direction.x,
-      y: snake[0].y + direction.y
-    };
-
-    const ate = head.x === food.x && head.y === food.y;
-    const body = ate ? snake : snake.slice(0, -1);
-
-    if (
-      head.x < 0 || head.x >= size ||
-      head.y < 0 || head.y >= size ||
-      body.some(part => part.x === head.x && part.y === head.y)
-    ) {
-      over = true;
-      running = false;
-      clearInterval(timer);
-      document.getElementById("snake-status").textContent =
-        "Game over! Your score: " + score;
-      return;
-    }
-
-    snake.unshift(head);
-
-    if (ate) {
-      score++;
-      food = makeFood();
-      document.getElementById("snake-score").textContent =
-        "Score: " + score;
-    } else {
-      snake.pop();
-    }
-
-    draw();
-  }
-
-  function start() {
-    clearInterval(timer);
-    snake = [{x: 10, y: 10}];
-    direction = {x: 1, y: 0};
-    nextDirection = {x: 1, y: 0};
-    score = 0;
-    over = false;
-    running = true;
+    snake = [{ x: 10, y: 10 }];
     food = makeFood();
 
-    document.getElementById("snake-score").textContent = "Score: 0";
-    document.getElementById("snake-status").textContent = "Good luck!";
-    timer = setInterval(tick, 130);
     draw();
-  }
 
-  function setDirection(dir) {
-    const directions = {
-      up: {x: 0, y: -1},
-      down: {x: 0, y: 1},
-      left: {x: -1, y: 0},
-      right: {x: 1, y: 0}
+    cleanupGame = () => {
+        clearInterval(timer);
+        document.removeEventListener("keydown", keyboard);
+        running = false;
     };
-
-    const next = directions[dir];
-    if (!next || !running) return;
-
-    if (next.x === -direction.x && next.y === -direction.y) return;
-    nextDirection = next;
-  }
-
-  window.snakeDirection = setDirection;
-
-  function keyboard(e) {
-    const map = {
-      ArrowUp: "up",
-      ArrowDown: "down",
-      ArrowLeft: "left",
-      ArrowRight: "right"
-    };
-
-    if (map[e.key]) {
-      e.preventDefault();
-      setDirection(map[e.key]);
-    }
-  }
-
-  document.addEventListener("keydown", keyboard);
-  document.getElementById("snake-start").onclick = start;
-
-  draw();
-
-  cleanupGame = () => {
-    clearInterval(timer);
-    document.removeEventListener("keydown", keyboard);
-  };
 }
