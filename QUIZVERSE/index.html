@@ -1,292 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="QUIZVERSE - Play fun quizzes, test your knowledge, and challenge your brain!">
-  <title>QUIZVERSE | Think Fast, Play Smart</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#090b14">
+  <title>Community Arcade | Play Beyond Limits</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="navbar">
-    <a class="brand" href="#home">
-      <span class="brand-icon">Q</span>
-      QUIZ<span>VERSE</span>
-    </a>
-
-    <nav>
+  <nav class="navbar">
+    <a href="#" class="logo">COMMUNITY<span> ARCADE</span></a>
+    <div class="nav-links">
       <a href="#home">Home</a>
-      <a href="#categories">Categories</a>
-      <a href="#how-to-play">How to Play</a>
-    </nav>
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#games" class="nav-button">Play Now ↗</a>
+  </nav>
 
-    <a href="#categories" class="nav-button">Play Quiz ✦</a>
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">✦ YOUR DIGITAL PLAYGROUND</span>
+      <h1>PLAY BEYOND<br><span>LIMITS.</span></h1>
+      <p>
+        Welcome to Community Arcade. Explore games, challenge
+        yourself, and discover the fun in every moment.
+      </p>
+      <a href="#games" class="main-button">EXPLORE GAMES →</a>
+      <div class="hero-stats">
+        <div><strong>06</strong><small>MINI GAMES</small></div>
+        <div><strong>∞</strong><small>FUN MOMENTS</small></div>
+        <div><strong>01</strong><small>ARCADE WORLD</small></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="game-symbol">✦</div>
+      <div class="floating-card card-one">LEVEL UP 🚀</div>
+      <div class="floating-card card-two">LET'S PLAY!</div>
+      <div class="floating-card card-three">★ ARCADE ★</div>
+    </div>
   </header>
 
   <main>
-    <!-- HOME -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <div class="hero-label">
-          <span class="live-dot"></span>
-          YOUR FUN KNOWLEDGE UNIVERSE
-        </div>
-
-        <h1>
-          Challenge Your<br>
-          Mind & <span>Have Fun!</span>
-        </h1>
-
-        <p>
-          Explore exciting quizzes, test your knowledge,
-          discover new things, and challenge yourself.
-          Your next adventure starts here!
-        </p>
-
-        <div class="hero-actions">
-          <a href="#categories" class="primary-button">Start Playing <span>→</span></a>
-          <a href="#how-to-play" class="secondary-button">How to Play</a>
-        </div>
-
-        <div class="hero-stats">
-          <div>
-            <strong>05</strong>
-            <span>Categories</span>
-          </div>
-          <div>
-            <strong>25</strong>
-            <span>Questions</span>
-          </div>
-          <div>
-            <strong>∞</strong>
-            <span>Fun Moments</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-
-        <div class="floating-symbol symbol-one">✦</div>
-        <div class="floating-symbol symbol-two">?</div>
-        <div class="floating-symbol symbol-three">★</div>
-
-        <div class="quiz-illustration">
-          <div class="illustration-top">
-            <span>QUIZ TIME</span>
-            <span>✧ ✧ ✧</span>
-          </div>
-
-          <div class="brain-icon">🧠</div>
-          <h2>Ready to<br>Challenge?</h2>
-          <p>Think • Answer • Win</p>
-
-          <div class="illustration-options">
-            <span>✦ Knowledge</span>
-            <span>✦ Creativity</span>
-          </div>
-        </div>
-
-        <div class="floating-score">
-          <span>🏆</span>
-          <div>
-            <strong>Great Job!</strong>
-            <small>Keep learning</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CATEGORIES -->
-    <section class="categories section" id="categories">
+    <section class="games-section" id="games">
       <div class="section-heading">
-        <span class="section-label">EXPLORE YOUR KNOWLEDGE</span>
-        <h2>Choose Your <span>Challenge</span></h2>
-        <p>Pick a category and see how much you know!</p>
+        <div>
+          <span class="eyebrow">CHOOSE YOUR CHALLENGE</span>
+          <h2>Explore <span>Games.</span></h2>
+          <p>Six games. Endless possibilities. One arcade.</p>
+        </div>
+        <span class="game-count">06 AVAILABLE GAMES</span>
       </div>
 
-      <div class="category-grid">
-        <button class="category-card" data-category="general">
-          <span class="category-emoji">🌍</span>
-          <span class="category-tag">KNOWLEDGE</span>
-          <h3>General Knowledge</h3>
-          <p>Discover facts about the world, history, and geography.</p>
-          <span class="category-bottom">5 Questions <b>→</b></span>
-        </button>
+      <div class="game-grid">
+        <article class="game-card" onclick="openGame('memory')">
+          <div class="game-icon purple">▦</div>
+          <span class="game-category">BRAIN TRAINING</span>
+          <h3>Memory Match</h3>
+          <p>Find matching pairs and test your memory.</p>
+          <button>PLAY GAME ↗</button>
+        </article>
 
-        <button class="category-card" data-category="math">
-          <span class="category-emoji">🔢</span>
-          <span class="category-tag">NUMBERS</span>
-          <h3>Math Challenge</h3>
-          <p>Test your calculation skills and solve number problems.</p>
-          <span class="category-bottom">5 Questions <b>→</b></span>
-        </button>
+        <article class="game-card" onclick="openGame('quiz')">
+          <div class="game-icon blue">?</div>
+          <span class="game-category">KNOWLEDGE</span>
+          <h3>Quiz Challenge</h3>
+          <p>Answer questions and collect your points.</p>
+          <button>PLAY GAME ↗</button>
+        </article>
 
-        <button class="category-card" data-category="logic">
-          <span class="category-emoji">🧩</span>
-          <span class="category-tag">BRAIN POWER</span>
-          <h3>Logic & Brain Test</h3>
-          <p>Challenge your mind with patterns and logical thinking.</p>
-          <span class="category-bottom">5 Questions <b>→</b></span>
-        </button>
+        <article class="game-card" onclick="openGame('tictactoe')">
+          <div class="game-icon pink">✕</div>
+          <span class="game-category">STRATEGY</span>
+          <h3>Tic Tac Toe</h3>
+          <p>Challenge a friend in this classic game.</p>
+          <button>PLAY GAME ↗</button>
+        </article>
 
-        <button class="category-card" data-category="science">
-          <span class="category-emoji">🔬</span>
-          <span class="category-tag">DISCOVERY</span>
-          <h3>Science Quiz</h3>
-          <p>Explore biology, physics, chemistry, and nature.</p>
-          <span class="category-bottom">5 Questions <b>→</b></span>
-        </button>
+        <article class="game-card" onclick="openGame('2048')">
+          <div class="game-icon orange">2048</div>
+          <span class="game-category">PUZZLE</span>
+          <h3>2048 Puzzle</h3>
+          <p>Combine numbers and reach the 2048 tile.</p>
+          <button>PLAY GAME ↗</button>
+        </article>
 
-        <button class="category-card" data-category="personality">
-          <span class="category-emoji">💜</span>
-          <span class="category-tag">GET TO KNOW YOU</span>
-          <h3>Personality Quiz</h3>
-          <p>Explore your preferences and discover your fun personality type.</p>
-          <span class="category-bottom">5 Questions <b>→</b></span>
-        </button>
-      </div>
-    </section>
+        <article class="game-card" onclick="openGame('word')">
+          <div class="game-icon green">Aa</div>
+          <span class="game-category">WORD PUZZLE</span>
+          <h3>Word Search</h3>
+          <p>Find hidden words inside the letter grid.</p>
+          <button>PLAY GAME ↗</button>
+        </article>
 
-    <!-- QUIZ AREA -->
-    <section class="quiz-section section hidden" id="quizArea">
-      <div class="quiz-container">
-        <button class="back-button" id="backButton">← Back to Categories</button>
-
-        <div class="quiz-top">
-          <div>
-            <span class="section-label">QUIZ IN PROGRESS</span>
-            <h2 id="quizCategoryTitle">General Knowledge</h2>
-          </div>
-          <div class="timer-box">
-            <span>⏱</span>
-            <strong id="timer">20</strong>
-            <small>seconds</small>
-          </div>
-        </div>
-
-        <div class="progress-info">
-          <span id="questionNumber">Question 1 of 5</span>
-          <span id="progressPercent">20%</span>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <div class="question-card">
-          <div class="question-meta">
-            <span id="questionCategory">GENERAL KNOWLEDGE</span>
-            <span>✦ QUIZVERSE</span>
-          </div>
-
-          <h3 id="questionText">Question goes here?</h3>
-
-          <div class="answer-list" id="answerList"></div>
-
-          <div class="feedback hidden" id="feedback"></div>
-
-          <button class="next-button" id="nextButton" disabled>
-            Next Question →
-          </button>
-        </div>
-
-        <p class="quiz-tip">💡 Take your time, think carefully, and enjoy the challenge!</p>
+        <article class="game-card" onclick="openGame('snake')">
+          <div class="game-icon yellow">➜</div>
+          <span class="game-category">ARCADE CLASSIC</span>
+          <h3>Snake Game</h3>
+          <p>Collect food and grow your snake.</p>
+          <button>PLAY GAME ↗</button>
+        </article>
       </div>
     </section>
 
-    <!-- RESULT -->
-    <section class="result-section section hidden" id="resultArea">
-      <div class="result-card">
-        <div class="result-icon" id="resultIcon">🏆</div>
-        <span class="section-label">QUIZ COMPLETED</span>
-        <h2 id="resultTitle">Amazing Work!</h2>
-        <p id="resultDescription">You did a great job!</p>
-
-        <div class="score-circle">
-          <strong id="finalScore">0</strong>
-          <span>YOUR SCORE</span>
+    <section class="play-section" id="play">
+      <div class="play-header">
+        <div>
+          <span class="eyebrow">NOW PLAYING</span>
+          <h2 id="game-title">Select a game</h2>
         </div>
-
-        <div class="result-stats">
-          <div>
-            <strong id="correctAnswers">0</strong>
-            <span>Correct</span>
-          </div>
-          <div>
-            <strong id="wrongAnswers">0</strong>
-            <span>Incorrect</span>
-          </div>
-          <div>
-            <strong id="totalQuestions">5</strong>
-            <span>Total</span>
-          </div>
-        </div>
-
-        <div class="result-actions">
-          <button class="primary-button" id="playAgain">Play Again ↻</button>
-          <button class="secondary-button" id="chooseAnother">Other Categories</button>
+        <button class="back-button" onclick="closeGame()">← BACK TO GAMES</button>
+      </div>
+      <div id="game-container" class="game-container">
+        <div class="empty-state">
+          <div>🎮</div>
+          <h3>Your next adventure starts here.</h3>
+          <p>Select one of the six games above to begin.</p>
         </div>
       </div>
     </section>
 
-    <!-- HOW TO PLAY -->
-    <section class="how-section section" id="how-to-play">
-      <div class="section-heading">
-        <span class="section-label">SIMPLE & FUN</span>
-        <h2>How to <span>Play?</span></h2>
-        <p>Getting started is easy. Follow these three steps!</p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-number">01</div>
-          <div class="step-icon">🎯</div>
-          <h3>Choose a Category</h3>
-          <p>Select your favorite quiz topic from the available categories.</p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-number">02</div>
-          <div class="step-icon">💡</div>
-          <h3>Answer Questions</h3>
-          <p>Read each question and select the answer you think is correct.</p>
-        </div>
-
-        <div class="step-card">
-          <div class="step-number">03</div>
-          <div class="step-icon">🏆</div>
-          <h3>See Your Score</h3>
-          <p>Complete the quiz and check your final score and results.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CALL TO ACTION -->
-    <section class="cta-section">
-      <div>
-        <span class="section-label">READY FOR THE NEXT CHALLENGE?</span>
-        <h2>Your Brain Deserves<br>Some Fun!</h2>
-        <p>Learn something new with every question.</p>
-      </div>
-      <a href="#categories" class="cta-button">Explore Quizzes →</a>
-      <span class="cta-decoration">✦</span>
+    <section class="about-section" id="about">
+      <span class="eyebrow">ABOUT THE ARCADE</span>
+      <h2>Small Games.<br><span>Big Adventures.</span></h2>
+      <p>
+        Community Arcade is a little digital playground made for
+        curiosity, creativity, and fun. Take a break and enjoy a game!
+      </p>
     </section>
   </main>
 
-  <footer class="footer">
-    <a class="brand footer-brand" href="#home">
-      <span class="brand-icon">Q</span>
-      QUIZ<span>VERSE</span>
-    </a>
-    <p>Think Fast, Play Smart, Have Fun!</p>
-    <span>© <span id="year"></span> QUIZVERSE. Made for curious minds.</span>
+  <footer>
+    <a href="#home" class="logo">COMMUNITY<span> ARCADE</span></a>
+    <p>© 2026 Community Arcade. Made for fun.</p>
+    <a href="#home">BACK TO TOP ↑</a>
   </footer>
 
   <script src="script.js"></script>
