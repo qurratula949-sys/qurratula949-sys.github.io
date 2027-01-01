@@ -1,538 +1,707 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-// =====================================
-// QUIZVERSE - QUIZ APPLICATION
-// =====================================
+:root {
+  --bg: #090b14;
+  --surface: #111522;
+  --surface2: #171c2c;
+  --text: #f5f6ff;
+  --muted: #9299ad;
+  --purple: #a78bfa;
+  --blue: #62a5ff;
+  --border: rgba(255,255,255,.09);
+}
 
-// QUIZ DATABASE
-const quizData = {
-  general: {
-    title: "General Knowledge",
-    questions: [
-      {
-        question: "Apa ibu kota negara Jepang?",
-        options: ["Seoul", "Tokyo", "Beijing", "Bangkok"],
-        answer: 1,
-        explanation: "Tokyo adalah ibu kota Jepang."
-      },
-      {
-        question: "Siapa presiden pertama Republik Indonesia?",
-        options: ["Soeharto", "B.J. Habibie", "Soekarno", "Mohammad Hatta"],
-        answer: 2,
-        explanation: "Soekarno adalah presiden pertama Indonesia."
-      },
-      {
-        question: "Benua terbesar di dunia adalah?",
-        options: ["Afrika", "Eropa", "Asia", "Australia"],
-        answer: 2,
-        explanation: "Asia merupakan benua terbesar berdasarkan luas wilayah."
-      },
-      {
-        question: "Apa mata uang negara Jepang?",
-        options: ["Won", "Yen", "Dollar", "Ringgit"],
-        answer: 1,
-        explanation: "Mata uang resmi Jepang adalah Yen."
-      },
-      {
-        question: "Indonesia merdeka pada tanggal?",
-        options: ["1 Juni 1945", "17 Agustus 1945", "10 November 1945", "20 Mei 1908"],
-        answer: 1,
-        explanation: "Indonesia memproklamasikan kemerdekaan pada 17 Agustus 1945."
-      }
-    ]
-  },
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  math: {
-    title: "Math Challenge",
-    questions: [
-      {
-        question: "Berapakah hasil dari 25 × 4?",
-        options: ["50", "75", "100", "125"],
-        answer: 2,
-        explanation: "25 dikalikan 4 sama dengan 100."
-      },
-      {
-        question: "Berapakah hasil dari 144 ÷ 12?",
-        options: ["10", "11", "12", "14"],
-        answer: 2,
-        explanation: "144 dibagi 12 sama dengan 12."
-      },
-      {
-        question: "Jika x + 8 = 20, berapakah nilai x?",
-        options: ["10", "12", "14", "16"],
-        answer: 1,
-        explanation: "x = 20 - 8 = 12."
-      },
-      {
-        question: "Berapakah 15% dari 200?",
-        options: ["15", "20", "25", "30"],
-        answer: 3,
-        explanation: "15/100 × 200 = 30."
-      },
-      {
-        question: "Berapakah luas persegi dengan sisi 8 cm?",
-        options: ["16 cm²", "32 cm²", "64 cm²", "80 cm²"],
-        answer: 2,
-        explanation: "Luas persegi = sisi × sisi = 8 × 8 = 64 cm²."
-      }
-    ]
-  },
+html {
+  scroll-behavior: smooth;
+}
 
-  logic: {
-    title: "Logic & Brain Test",
-    questions: [
-      {
-        question: "Lanjutkan pola angka berikut: 2, 4, 8, 16, ...",
-        options: ["20", "24", "30", "32"],
-        answer: 3,
-        explanation: "Setiap angka dikalikan 2. Jadi jawabannya 32."
-      },
-      {
-        question: "Jika semua bunga adalah tumbuhan, maka bunga mawar adalah ...",
-        options: ["Hewan", "Tumbuhan", "Benda mati", "Mineral"],
-        answer: 1,
-        explanation: "Mawar termasuk bunga, sehingga termasuk tumbuhan."
-      },
-      {
-        question: "Mana yang berbeda dari kelompok berikut?",
-        options: ["Apel", "Mangga", "Wortel", "Jeruk"],
-        answer: 2,
-        explanation: "Wortel adalah sayuran, sedangkan lainnya merupakan buah."
-      },
-      {
-        question: "Lanjutkan pola: A, C, E, G, ...",
-        options: ["H", "I", "J", "K"],
-        answer: 1,
-        explanation: "Pola melompati satu huruf. Setelah G adalah I."
-      },
-      {
-        question: "Jika hari ini Senin, 10 hari kemudian adalah hari ...",
-        options: ["Rabu", "Kamis", "Jumat", "Sabtu"],
-        answer: 1,
-        explanation: "10 hari setelah Senin adalah Kamis."
-      }
-    ]
-  },
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
 
-  science: {
-    title: "Science Quiz",
-    questions: [
-      {
-        question: "Organ tubuh manusia yang berfungsi memompa darah adalah?",
-        options: ["Paru-paru", "Hati", "Jantung", "Ginjal"],
-        answer: 2,
-        explanation: "Jantung memompa darah ke seluruh tubuh."
-      },
-      {
-        question: "Planet yang dikenal sebagai Planet Merah adalah?",
-        options: ["Venus", "Mars", "Jupiter", "Saturnus"],
-        answer: 1,
-        explanation: "Mars disebut Planet Merah karena tampak kemerahan."
-      },
-      {
-        question: "Rumus kimia air adalah?",
-        options: ["CO2", "O2", "H2O", "NaCl"],
-        answer: 2,
-        explanation: "Air tersusun atas dua atom hidrogen dan satu atom oksigen."
-      },
-      {
-        question: "Proses tumbuhan membuat makanan disebut?",
-        options: ["Respirasi", "Fotosintesis", "Evaporasi", "Transpirasi"],
-        answer: 1,
-        explanation: "Fotosintesis menggunakan cahaya untuk membantu tumbuhan membuat makanan."
-      },
-      {
-        question: "Satuan internasional untuk gaya adalah?",
-        options: ["Joule", "Watt", "Newton", "Pascal"],
-        answer: 2,
-        explanation: "Satuan gaya dalam SI adalah Newton."
-      }
-    ]
-  },
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-  personality: {
-    title: "Personality Quiz",
-    personality: true,
-    questions: [
-      {
-        question: "Saat memiliki waktu luang, kamu lebih suka ...",
-        options: [
-          "Membaca buku",
-          "Bertemu teman",
-          "Mencoba hal baru",
-          "Menikmati waktu sendiri"
-        ],
-        explanation: "Setiap pilihan menunjukkan cara berbeda dalam menikmati waktu luang."
-      },
-      {
-        question: "Ketika menghadapi masalah, kamu biasanya ...",
-        options: [
-          "Menganalisis dengan tenang",
-          "Berdiskusi dengan orang lain",
-          "Mencari solusi kreatif",
-          "Mengambil waktu untuk berpikir"
-        ],
-        explanation: "Setiap orang memiliki cara tersendiri dalam menghadapi masalah."
-      },
-      {
-        question: "Tempat yang paling ingin kamu kunjungi adalah ...",
-        options: [
-          "Perpustakaan yang tenang",
-          "Kota yang ramai",
-          "Alam yang indah",
-          "Tempat penuh sejarah"
-        ],
-        explanation: "Pilihanmu menggambarkan suasana yang menarik bagimu."
-      },
-      {
-        question: "Jika mendapat tugas kelompok, kamu cenderung ...",
-        options: [
-          "Menyusun rencana",
-          "Mengajak semua anggota berdiskusi",
-          "Memberikan ide kreatif",
-          "Mengerjakan bagian dengan teliti"
-        ],
-        explanation: "Setiap peran memiliki kontribusi penting dalam kerja kelompok."
-      },
-      {
-        question: "Apa yang paling memotivasimu?",
-        options: [
-          "Mendapatkan pengetahuan baru",
-          "Mencapai tujuan bersama",
-          "Menciptakan sesuatu",
-          "Membuat perubahan positif"
-        ],
-        explanation: "Motivasi setiap orang bisa berbeda dan semuanya berharga."
-      }
-    ]
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.navbar {
+  height: 78px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(9,11,20,.92);
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nav-links a:hover,
+footer a:hover {
+  color: var(--purple);
+}
+
+.nav-button,
+.main-button {
+  background: var(--purple);
+  color: #11101c;
+  padding: 12px 21px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-block;
+}
+
+.hero {
+  min-height: 590px;
+  padding: 90px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 570px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: .98;
+  font-weight: 900;
+  letter-spacing: -5px;
+  margin: 25px 0;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about-section h2 span {
+  color: var(--purple);
+}
+
+.hero-content > p,
+.section-heading p,
+.about-section p {
+  color: var(--muted);
+  max-width: 460px;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 45px;
+  margin-top: 55px;
+}
+
+.hero-stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats strong {
+  font-size: 24px;
+}
+
+.hero-stats small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.hero-art {
+  width: 350px;
+  height: 350px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.orb-one {
+  width: 270px;
+  height: 270px;
+  background: radial-gradient(circle, #7450d9, #29204b 60%, transparent 72%);
+  top: 30px;
+  left: 30px;
+}
+
+.orb-two {
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle, #398bdb, transparent 70%);
+  right: 0;
+  bottom: 0;
+}
+
+.game-symbol {
+  position: absolute;
+  top: 55px;
+  left: 100px;
+  font-size: 180px;
+  color: white;
+  text-shadow: 0 0 45px #a78bfa;
+}
+
+.floating-card {
+  position: absolute;
+  background: #20263a;
+  border: 1px solid var(--border);
+  padding: 12px 17px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 15px 40px #0006;
+}
+
+.card-one {
+  top: 20px;
+  right: 0;
+}
+
+.card-two {
+  bottom: 55px;
+  left: 0;
+  color: var(--purple);
+}
+
+.card-three {
+  bottom: 0;
+  right: 10px;
+}
+
+.games-section {
+  padding: 100px 10%;
+  background: #0c0f1a;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+.section-heading h2,
+.about-section h2 {
+  font-size: 42px;
+  line-height: 1.15;
+  margin: 12px 0;
+  letter-spacing: -2px;
+}
+
+.game-count {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.game-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 13px;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.game-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--purple);
+  background: var(--surface2);
+}
+
+.game-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  font-weight: 900;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.purple { background: #382b63; color: #c4b5fd; }
+.blue { background: #1e385d; color: #7db8ff; }
+.pink { background: #522842; color: #ff9ed0; }
+.orange { background: #55351f; color: #ffb978; font-size: 16px; }
+.green { background: #1e473b; color: #7ce6b3; }
+.yellow { background: #51451d; color: #f6df78; }
+
+.game-category {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--purple);
+  font-weight: 800;
+}
+
+.game-card h3 {
+  font-size: 20px;
+  margin: 9px 0;
+}
+
+.game-card p {
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 40px;
+}
+
+.game-card button {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  margin-top: 22px;
+}
+
+.play-section {
+  padding: 90px 10%;
+  scroll-margin-top: 80px;
+}
+
+.play-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.play-header h2 {
+  font-size: 32px;
+  margin-top: 8px;
+}
+
+.back-button,
+.game-action {
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: white;
+  padding: 11px 17px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.game-container {
+  min-height: 350px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 10px;
+}
+
+.empty-state div {
+  font-size: 55px;
+}
+
+.empty-state h3 {
+  margin: 15px 0 5px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.game-ui {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.game-ui h3 {
+  margin-bottom: 12px;
+  font-size: 23px;
+}
+
+.game-ui p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.game-board {
+  display: grid;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px auto;
+}
+
+.memory-board {
+  grid-template-columns: repeat(4, 65px);
+}
+
+.memory-card {
+  width: 65px;
+  height: 65px;
+  background: #242b43;
+  border: 1px solid #414b6c;
+  color: white;
+  border-radius: 9px;
+  font-size: 25px;
+}
+
+.memory-card.open,
+.memory-card.matched {
+  background: #473776;
+  border-color: var(--purple);
+}
+
+.memory-card.matched {
+  opacity: .55;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+  max-width: 430px;
+  margin: 20px auto;
+}
+
+.quiz-options button {
+  background: #20263a;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.quiz-options button:hover {
+  border-color: var(--purple);
+}
+
+.quiz-options button:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+.tic-board {
+  grid-template-columns: repeat(3, 85px);
+}
+
+.tic-cell {
+  width: 85px;
+  height: 85px;
+  font-size: 35px;
+  font-weight: 900;
+  background: #20263a;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--purple);
+}
+
+.number-board {
+  grid-template-columns: repeat(4, 65px);
+  background: #080b13;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.number-cell {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  background: #1a2031;
+  border-radius: 7px;
+  font-weight: 900;
+  font-size: 20px;
+  color: white;
+}
+
+.number-cell[data-value="2"] { background: #45415d; }
+.number-cell[data-value="4"] { background: #5c4c7b; }
+.number-cell[data-value="8"] { background: #7652a3; }
+.number-cell[data-value="16"] { background: #365f91; }
+.number-cell[data-value="32"] { background: #317c9d; }
+.number-cell[data-value="64"] { background: #268c83; }
+.number-cell[data-value="128"],
+.number-cell[data-value="256"],
+.number-cell[data-value="512"],
+.number-cell[data-value="1024"],
+.number-cell[data-value="2048"] {
+  background: #a78bfa;
+  color: #11101c;
+}
+
+.word-board {
+  grid-template-columns: repeat(8, 38px);
+}
+
+.word-cell {
+  width: 38px;
+  height: 38px;
+  background: #20263a;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: white;
+  font-weight: 800;
+}
+
+.word-cell.selected {
+  background: #59428e;
+}
+
+.word-cell.found {
+  background: #206d55;
+  color: white;
+}
+
+.snake-canvas {
+  width: min(100%, 360px);
+  height: auto;
+  background: #080b13;
+  border: 2px solid #30394e;
+  border-radius: 8px;
+  touch-action: none;
+}
+
+.snake-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 48px);
+  justify-content: center;
+  gap: 5px;
+  margin: 15px auto;
+}
+
+.snake-controls button {
+  background: #252d43;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px;
+}
+
+.snake-controls .empty {
+  visibility: hidden;
+}
+
+.score-line {
+  color: var(--purple) !important;
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.about-section {
+  padding: 100px 10%;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #1d1834, #090b14 70%);
+}
+
+.about-section p {
+  margin: 15px auto 0;
+}
+
+footer {
+  min-height: 90px;
+  padding: 25px 8%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer p,
+footer > a:last-child {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media(max-width: 850px) {
+  .hero {
+    padding: 70px 7%;
   }
-};
 
-// =====================================
-// APPLICATION STATE
-// =====================================
-
-let currentCategory = "";
-let currentQuestion = 0;
-let score = 0;
-let correctCount = 0;
-let wrongCount = 0;
-let timeLeft = 20;
-let timerInterval = null;
-let answered = false;
-let selectedAnswers = [];
-
-// =====================================
-// ELEMENTS
-// =====================================
-
-const categoryCards = document.querySelectorAll(".category-card");
-
-const quizArea = document.getElementById("quizArea");
-const resultArea = document.getElementById("resultArea");
-const categoriesSection = document.getElementById("categories");
-
-const quizCategoryTitle = document.getElementById("quizCategoryTitle");
-const questionNumber = document.getElementById("questionNumber");
-const progressPercent = document.getElementById("progressPercent");
-const progressFill = document.getElementById("progressFill");
-const questionCategory = document.getElementById("questionCategory");
-const questionText = document.getElementById("questionText");
-const answerList = document.getElementById("answerList");
-const feedback = document.getElementById("feedback");
-const nextButton = document.getElementById("nextButton");
-const timerDisplay = document.getElementById("timer");
-
-// =====================================
-// START QUIZ
-// =====================================
-
-categoryCards.forEach(card => {
-  card.addEventListener("click", () => {
-    startQuiz(card.dataset.category);
-  });
-});
-
-function startQuiz(category) {
-  currentCategory = category;
-  currentQuestion = 0;
-  score = 0;
-  correctCount = 0;
-  wrongCount = 0;
-  selectedAnswers = [];
-
-  categoriesSection.classList.add("hidden");
-  quizArea.classList.remove("hidden");
-  resultArea.classList.add("hidden");
-
-  quizCategoryTitle.textContent = quizData[category].title;
-
-  showQuestion();
-
-  quizArea.scrollIntoView({ behavior: "smooth" });
-}
-
-// =====================================
-// SHOW QUESTION
-// =====================================
-
-function showQuestion() {
-  clearInterval(timerInterval);
-
-  answered = false;
-
-  const quiz = quizData[currentCategory];
-  const question = quiz.questions[currentQuestion];
-
-  const total = quiz.questions.length;
-  const progress = ((currentQuestion + 1) / total) * 100;
-
-  questionNumber.textContent =
-    `Question ${currentQuestion + 1} of ${total}`;
-
-  progressPercent.textContent = `${Math.round(progress)}%`;
-  progressFill.style.width = `${progress}%`;
-
-  questionCategory.textContent = quiz.title.toUpperCase();
-  questionText.textContent = question.question;
-
-  answerList.innerHTML = "";
-  feedback.classList.add("hidden");
-  nextButton.disabled = true;
-
-  question.options.forEach((option, index) => {
-    const button = document.createElement("button");
-
-    button.className = "answer-option";
-
-    const letter = document.createElement("span");
-    letter.className = "answer-letter";
-    letter.textContent = String.fromCharCode(65 + index);
-
-    const text = document.createElement("span");
-    text.textContent = option;
-
-    button.appendChild(letter);
-    button.appendChild(text);
-
-    button.addEventListener("click", () => {
-      selectAnswer(index);
-    });
-
-    answerList.appendChild(button);
-  });
-
-  timeLeft = 20;
-  timerDisplay.textContent = timeLeft;
-
-  timerInterval = setInterval(() => {
-    timeLeft--;
-    timerDisplay.textContent = timeLeft;
-
-    if (timeLeft <= 5) {
-      timerDisplay.style.color = "#e46c80";
-    } else {
-      timerDisplay.style.color = "";
-    }
-
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      if (!answered) {
-        handleTimeout();
-      }
-    }
-  }, 1000);
-}
-
-// =====================================
-// SELECT ANSWER
-// =====================================
-
-function selectAnswer(index) {
-  if (answered) return;
-
-  answered = true;
-  clearInterval(timerInterval);
-
-  const quiz = quizData[currentCategory];
-  const question = quiz.questions[currentQuestion];
-
-  const buttons = answerList.querySelectorAll(".answer-option");
-  const isPersonality = quiz.personality === true;
-
-  buttons.forEach(button => {
-    button.disabled = true;
-  });
-
-  if (isPersonality) {
-    score += 20;
-    correctCount++;
-
-    buttons[index].classList.add("correct");
-
-    feedback.textContent =
-      "💜 Pilihanmu sudah tercatat! " + question.explanation;
-
-    selectedAnswers.push(index);
-  } else if (index === question.answer) {
-    score += 20;
-    correctCount++;
-
-    buttons[index].classList.add("correct");
-
-    feedback.textContent =
-      "🎉 Correct! " + question.explanation;
-
-    selectedAnswers.push(index);
-  } else {
-    wrongCount++;
-
-    buttons[index].classList.add("wrong");
-    buttons[question.answer].classList.add("correct");
-
-    feedback.textContent =
-      "💡 Not quite! " + question.explanation;
-
-    selectedAnswers.push(index);
+  .hero-art {
+    width: 250px;
+    height: 280px;
   }
 
-  feedback.classList.remove("hidden");
-  nextButton.disabled = false;
-}
-
-// =====================================
-// TIMEOUT
-// =====================================
-
-function handleTimeout() {
-  if (answered) return;
-
-  answered = true;
-  wrongCount++;
-
-  const question = quizData[currentCategory].questions[currentQuestion];
-
-  const buttons = answerList.querySelectorAll(".answer-option");
-
-  buttons.forEach(button => {
-    button.disabled = true;
-  });
-
-  if (!quizData[currentCategory].personality) {
-    buttons[question.answer].classList.add("correct");
+  .game-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  feedback.textContent =
-    "⏰ Time's up! " + (question.explanation || "Your answer has been recorded.");
-
-  feedback.classList.remove("hidden");
-
-  selectedAnswers.push(null);
-  nextButton.disabled = false;
+  .games-section,
+  .play-section {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
 }
 
-// =====================================
-// NEXT QUESTION
-// =====================================
-
-nextButton.addEventListener("click", () => {
-  const total = quizData[currentCategory].questions.length;
-
-  currentQuestion++;
-
-  if (currentQuestion < total) {
-    showQuestion();
-  } else {
-    showResult();
-  }
-});
-
-// =====================================
-// SHOW RESULT
-// =====================================
-
-function showResult() {
-  clearInterval(timerInterval);
-
-  quizArea.classList.add("hidden");
-  resultArea.classList.remove("hidden");
-
-  const total = quizData[currentCategory].questions.length;
-  const percentage = Math.round((score / (total * 20)) * 100);
-
-  document.getElementById("finalScore").textContent = percentage;
-  document.getElementById("correctAnswers").textContent = correctCount;
-  document.getElementById("wrongAnswers").textContent = wrongCount;
-  document.getElementById("totalQuestions").textContent = total;
-
-  const resultTitle = document.getElementById("resultTitle");
-  const resultDescription = document.getElementById("resultDescription");
-  const resultIcon = document.getElementById("resultIcon");
-
-  if (quizData[currentCategory].personality) {
-    resultIcon.textContent = "💜";
-    resultTitle.textContent = "Thanks for Sharing!";
-    resultDescription.textContent =
-      "Your choices have been recorded. Everyone has a unique personality!";
-  } else if (percentage === 100) {
-    resultIcon.textContent = "🏆";
-    resultTitle.textContent = "Perfect Score!";
-    resultDescription.textContent =
-      "Incredible! You answered every question correctly!";
-  } else if (percentage >= 80) {
-    resultIcon.textContent = "🌟";
-    resultTitle.textContent = "Amazing Work!";
-    resultDescription.textContent =
-      "Excellent! You have a great understanding of this topic.";
-  } else if (percentage >= 60) {
-    resultIcon.textContent = "👏";
-    resultTitle.textContent = "Good Job!";
-    resultDescription.textContent =
-      "Nice work! Keep learning and improving your knowledge.";
-  } else {
-    resultIcon.textContent = "💪";
-    resultTitle.textContent = "Keep Practicing!";
-    resultDescription.textContent =
-      "Every question is a learning opportunity. Try again!";
+@media(max-width: 600px) {
+  .navbar {
+    padding: 0 5%;
+    height: 65px;
   }
 
-  resultArea.scrollIntoView({ behavior: "smooth" });
+  .nav-links {
+    display: none;
+  }
+
+  .nav-button {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 65px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-size: 61px;
+    letter-spacing: -3px;
+  }
+
+  .hero-art {
+    align-self: center;
+    margin-top: 5px;
+  }
+
+  .hero-stats {
+    gap: 25px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .game-count {
+    display: inline-block;
+    margin-top: 5px;
+  }
+
+  .section-heading h2,
+  .about-section h2 {
+    font-size: 35px;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .play-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .play-header {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .game-container {
+    padding: 15px 8px;
+  }
+
+  .memory-board {
+    grid-template-columns: repeat(4, 55px);
+  }
+
+  .memory-card {
+    width: 55px;
+    height: 55px;
+  }
+
+  .tic-board {
+    grid-template-columns: repeat(3, 75px);
+  }
+
+  .tic-cell {
+    width: 75px;
+    height: 75px;
+  }
+
+  .number-board {
+    grid-template-columns: repeat(4, 55px);
+  }
+
+  .number-cell {
+    width: 55px;
+    height: 55px;
+  }
+
+  .word-board {
+    grid-template-columns: repeat(8, 34px);
+    gap: 4px;
+  }
+
+  .word-cell {
+    width: 34px;
+    height: 34px;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
-
-// =====================================
-// PLAY AGAIN
-// =====================================
-
-document.getElementById("playAgain").addEventListener("click", () => {
-  startQuiz(currentCategory);
-});
-
-// =====================================
-// OTHER CATEGORIES
-// =====================================
-
-function backToCategories() {
-  clearInterval(timerInterval);
-
-  quizArea.classList.add("hidden");
-  resultArea.classList.add("hidden");
-  categoriesSection.classList.remove("hidden");
-
-  categoriesSection.scrollIntoView({ behavior: "smooth" });
-}
-
-document.getElementById("chooseAnother").addEventListener(
-  "click",
-  backToCategories
-);
-
-document.getElementById("backButton").addEventListener(
-  "click",
-  backToCategories
-);
-
-// =====================================
-// FOOTER YEAR
-// =====================================
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
