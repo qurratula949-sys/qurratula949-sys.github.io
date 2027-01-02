@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS Calendar 2027 | Dark Elegant</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+--bg:#080711;
+--card:#151124;
+--purple:#a78bfa;
+--light:#d9c8ff;
+--silver:#d8d6e5;
+--muted:#9189a6;
+--line:#35284e;
+--red:#ed829e;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:white;
+font-family:'Poppins',sans-serif;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 15% 15%,#56347b35,transparent 30%),
+radial-gradient(circle at 85% 65%,#6545a52a,transparent 30%);
+pointer-events:none;
+z-index:-1;
+}
+
+header{
+text-align:center;
+padding:55px 20px 35px;
+}
+
+.logo{
+font-size:13px;
+letter-spacing:8px;
+color:var(--purple);
+}
+
+header h1{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(65px,12vw,115px);
+line-height:1.1;
+background:linear-gradient(120deg,#fff,#a78bfa,#77708d);
+color:transparent;
+background-clip:text;
+margin:10px 0;
+}
+
+header h2{
+font-size:15px;
+font-weight:300;
+letter-spacing:7px;
+color:var(--silver);
+}
+
+header p{
+color:var(--muted);
+font-size:12px;
+margin-top:17px;
+}
+
+.divider{
+width:100px;
+height:1px;
+background:var(--purple);
+margin:22px auto;
+}
+
+.top-buttons{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+button{
+background:#211a35;
+border:1px solid #65518d;
+color:var(--light);
+padding:11px 20px;
+border-radius:25px;
+cursor:pointer;
+font-family:inherit;
+transition:.3s;
+}
+
+button:hover{
+background:var(--purple);
+color:#100b1c;
+transform:translateY(-2px);
+}
+
+.container{
+max-width:1250px;
+margin:auto;
+padding:20px;
+}
+
+.section-title{
+text-align:center;
+font-family:'Cormorant Garamond',serif;
+font-size:32px;
+color:var(--light);
+margin:30px 0;
+}
+
+.month-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.month-card{
+background:linear-gradient(145deg,#1b1530,#0e0b19);
+border:1px solid var(--line);
+border-radius:15px;
+padding:20px;
+transition:.3s;
+overflow:hidden;
+}
+
+.month-card:hover{
+border-color:var(--purple);
+transform:translateY(-5px);
+box-shadow:0 10px 30px #8b5cf625;
+}
+
+.month-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+}
+
+.month-header h3{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;
+color:var(--light);
+}
+
+.month-header span{
+color:var(--muted);
+font-size:11px;
+}
+
+.weekdays,.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+text-align:center;
+gap:5px;
+}
+
+.weekdays div{
+font-size:10px;
+color:var(--purple);
+padding-bottom:10px;
+}
+
+.days div{
+aspect-ratio:1;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:12px;
+border-radius:7px;
+position:relative;
+transition:.2s;
+}
+
+.days div:not(.empty):hover{
+background:#5d4384;
+}
+
+.days .empty{pointer-events:none}
+
+.days .holiday{
+color:var(--red);
+font-weight:700;
+}
+
+.days .bts-date{
+background:#49336a;
+color:white;
+border:1px solid var(--purple);
+font-weight:700;
+}
+
+.legend{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin:30px 0;
+color:var(--muted);
+font-size:11px;
+}
+
+.dot{
+display:inline-block;
+width:9px;
+height:9px;
+border-radius:50%;
+margin-right:5px;
+}
+
+.event-section{margin-top:65px}
+
+.event-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.event-card{
+padding:20px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+transition:.3s;
+}
+
+.event-card:hover{
+border-color:var(--purple);
+transform:translateY(-4px);
+}
+
+.event-card h3{
+color:var(--light);
+font-size:15px;
+margin-bottom:15px;
+}
+
+.event-card p{
+color:var(--silver);
+font-size:12px;
+margin:10px 0;
+line-height:1.7;
+}
+
+.event-card strong{color:var(--purple)}
+
+.notes-section{
+margin-top:65px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:15px;
+padding:25px;
+}
+
+.notes-section h2{
+font-family:'Cormorant Garamond',serif;
+font-size:30px;
+color:var(--light);
+margin-bottom:15px;
+}
+
+textarea{
+width:100%;
+min-height:130px;
+resize:vertical;
+background:#0c0916;
+color:white;
+border:1px solid var(--line);
+padding:15px;
+border-radius:10px;
+font-family:inherit;
+outline:none;
+}
+
+textarea:focus{border-color:var(--purple)}
+
+.quote{
+text-align:center;
+padding:65px 20px;
+color:var(--light);
+}
+
+.quote h2{
+font-family:'Cormorant Garamond',serif;
+font-size:35px;
+font-style:italic;
+}
+
+.quote p{
+color:var(--muted);
+font-size:11px;
+letter-spacing:3px;
+margin-top:15px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:11px;
+letter-spacing:2px;
+}
+
+@media(max-width:850px){
+.month-grid{grid-template-columns:repeat(2,1fr)}
+.event-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:550px){
+.month-grid,.event-grid{grid-template-columns:1fr}
+header h2{font-size:11px;letter-spacing:4px}
+.container{padding:12px}
+.month-card{padding:16px}
+}
+
+@media print{
+body{
+background:white;
+color:black;
+print-color-adjust:exact;
+-webkit-print-color-adjust:exact;
+}
+.top-buttons{display:none}
+.month-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+.month-card,.event-section,.notes-section{break-inside:avoid}
+@page{size:A4 landscape;margin:10mm}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">BANGTAN SONYEONDAN</div>
+<h1>2027</h1>
+<h2>DARK ELEGANT CALENDAR</h2>
+<div class="divider"></div>
+<p>12 MONTHS • 7 MEMBERS • ONE PURPLE UNIVERSE</p>
+
+<div class="top-buttons">
+<button onclick="window.print()">✦ PRINT CALENDAR</button>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ BACK TO TOP</button>
+</div>
+</header>
+
+<main class="container">
+
+<h2 class="section-title">✦ THE YEAR OF PURPLE ✦</h2>
+
+<div class="legend">
+<span><i class="dot" style="background:#ed829e"></i>Hari penting nasional</span>
+<span><i class="dot" style="background:#a78bfa"></i>BTS & ARMY</span>
+<span><i class="dot" style="background:#d8d6e5"></i>Tanggal biasa</span>
+</div>
+
+<div class="month-grid" id="calendar"></div>
+
+<section class="event-section">
+<h2 class="section-title">✦ IMPORTANT BTS DATES ✦</h2>
+
+<div class="event-grid">
+
+<div class="event-card">
+<h3>MEMBER BIRTHDAYS</h3>
+<p><strong>18 February</strong> — J-Hope</p>
+<p><strong>09 March</strong> — SUGA</p>
+<p><strong>12 September</strong> — RM</p>
+<p><strong>01 September</strong> — Jungkook</p>
+<p><strong>13 October</strong> — Jimin</p>
+<p><strong>04 December</strong> — Jin</p>
+<p><strong>30 December</strong> — V</p>
+</div>
+
+<div class="event-card">
+<h3>BTS & ARMY ANNIVERSARY</h3>
+<p><strong>13 June</strong> — BTS Anniversary</p>
+<p><strong>09 July</strong> — ARMY Day</p>
+<p><strong>13 June 2013</strong> — BTS Debut</p>
+<p><strong>June</strong> — BTS Festa period</p>
+</div>
+
+<div class="event-card">
+<h3>INDONESIAN NATIONAL DATES</h3>
+<p><strong>01 January</strong> — Tahun Baru</p>
+<p><strong>01 May</strong> — Hari Buruh</p>
+<p><strong>01 June</strong> — Hari Lahir Pancasila</p>
+<p><strong>17 August</strong> — Hari Kemerdekaan RI</p>
+<p><strong>25 December</strong> — Hari Natal</p>
+<p style="color:#9189a6">Periksa pengumuman resmi pemerintah untuk tanggal libur dan cuti bersama.</p>
+</div>
+
+</div>
+</section>
+
+<section class="notes-section">
+<h2>✦ MY NOTES & DREAMS ✦</h2>
+<p style="font-size:12px;color:#9189a6;margin-bottom:15px">
+Write your plans, dreams, and beautiful memories here.
+</p>
+<textarea id="notes" placeholder="Write your 2027 story here..."></textarea>
+<div style="margin-top:12px">
+<button onclick="saveNotes()">SAVE NOTES</button>
+<span id="status" style="font-size:11px;color:#a78bfa;margin-left:10px"></span>
+</div>
+</section>
+
+<section class="quote">
+<h2>"You never walk alone."</h2>
+<p>ALWAYS WITH BTS AND ARMY ♡</p>
+<div class="divider"></div>
+<h2>Dream, Believe, Achieve.</h2>
+</section>
+
+</main>
+
+<footer>
+© 2027 BTS DARK ELEGANT CALENDAR • MADE WITH PURPLE LOVE
+</footer>
+
+<script>
+const year=2027;
+
+const months=[
+"Januari","Februari","Maret","April",
+"Mei","Juni","Juli","Agustus",
+"September","Oktober","November","Desember"
+];
+
+const weekdays=["Sen","Sel","Rab","Kam","Jum","Sab","Min"];
+
+const btsDates={
+"2-18":"J-Hope Birthday",
+"3-9":"SUGA Birthday",
+"6-13":"BTS Anniversary",
+"7-9":"ARMY Day",
+"9-1":"Jungkook Birthday",
+"9-12":"RM Birthday",
+"10-13":"Jimin Birthday",
+"12-4":"Jin Birthday",
+"12-30":"V Birthday"
+};
+
+const nationalDates={
+"1-1":"Tahun Baru",
+"5-1":"Hari Buruh",
+"6-1":"Hari Lahir Pancasila",
+"8-17":"Hari Kemerdekaan RI",
+"12-25":"Hari Natal"
+};
+
+const calendar=document.getElementById("calendar");
+
+months.forEach((month,index)=>{
+
+const firstDay=new Date(year,index,1).getDay();
+const totalDays=new Date(year,index+1,0).getDate();
+const offset=(firstDay+6)%7;
+
+let daysHTML="";
+
+for(let i=0;i<offset;i++){
+daysHTML+='<div class="empty"></div>';
+}
+
+for(let day=1;day<=totalDays;day++){
+
+const key=`${index+1}-${day}`;
+let className="";
+
+if(btsDates[key]){
+className="bts-date";
+}else if(nationalDates[key]){
+className="holiday";
+}
+
+const title=btsDates[key]||nationalDates[key]||day;
+
+daysHTML+=`
+<div class="${className}" title="${title}">
+${day}
+</div>
+`;
+}
+
+const card=document.createElement("section");
+card.className="month-card";
+
+card.innerHTML=`
+<div class="month-header">
+<h3>${month}</h3>
+<span>2027 ✦</span>
+</div>
+<div class="weekdays">
+${weekdays.map(d=>`<div>${d}</div>`).join("")}
+</div>
+<div class="days">${daysHTML}</div>
+`;
+
+calendar.appendChild(card);
+});
+
+// CATATAN
+const notes=document.getElementById("notes");
+
+function saveNotes(){
+try{
+localStorage.setItem("btsCalendar2027Notes",notes.value);
+document.getElementById("status").textContent="Notes saved!";
+}catch(error){
+document.getElementById("status").textContent="Storage unavailable.";
+}
+}
+
+try{
+notes.value=localStorage.getItem("btsCalendar2027Notes")||"";
+}catch(error){
+notes.value="";
+}
+</script>
+
+</body>
+</html>
