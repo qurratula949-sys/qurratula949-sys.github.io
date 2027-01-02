@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,10 +14,8 @@
   <nav class="navbar">
     <a class="brand" href="#home"><span class="brand-icon">Q</span> Q-PLAY <b>GAMES</b></a>
     <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#games">Games</a>
-      <a href="#leaderboard">Leaderboard</a>
-      <a href="#achievements">Achievements</a>
+      <a href="#home">Home</a><a href="#games">Games</a>
+      <a href="#leaderboard">Leaderboard</a><a href="#achievements">Achievements</a>
     </div>
     <button class="sound-toggle" id="soundToggle">♫ SOUND ON</button>
   </nav>
@@ -33,14 +30,13 @@
         <a class="secondary-btn" href="#leaderboard">VIEW RANKING</a>
       </div>
       <div class="hero-stats">
-        <div><strong>06</strong><small>ARCADE GAMES</small></div>
+        <div><strong>12</strong><small>ARCADE GAMES</small></div>
         <div><strong id="heroLevel">01</strong><small>YOUR LEVEL</small></div>
         <div><strong id="heroPoints">0</strong><small>TOTAL XP</small></div>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="orbit orbit-a"></div>
-      <div class="orbit orbit-b"></div>
+      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
       <div class="core"><span>Q</span><small>PLAY SYSTEM</small></div>
       <div class="float-tag tag-a">✦ LEVEL UP</div>
       <div class="float-tag tag-b">◈ GAME ON</div>
@@ -50,8 +46,7 @@
 
   <main>
     <section class="player-panel">
-      <div class="player-info">
-        <div class="avatar">Q</div>
+      <div class="player-info"><div class="avatar">Q</div>
         <div><small>PLAYER PROFILE</small><h3 id="playerName">PLAYER ONE</h3><span id="levelLabel">Level 1 • Beginner</span></div>
       </div>
       <div class="xp-area">
@@ -63,34 +58,22 @@
 
     <section class="games-section section" id="games">
       <div class="section-title">
-        <div><span class="eyebrow">SELECT YOUR MISSION</span><h2>Explore <span>Games.</span></h2><p>Six challenges. One player. Your journey begins now.</p></div>
-        <span class="count-pill">06 GAMES AVAILABLE</span>
+        <div><span class="eyebrow">SELECT YOUR MISSION</span><h2>Explore <span>Games.</span></h2><p>12 challenges. One player. Your journey begins now.</p></div>
+        <span class="count-pill">12 GAMES AVAILABLE</span>
       </div>
       <div class="game-grid">
-        <article class="game-card" data-game="memory">
-          <div class="game-art art-purple"><span>◈</span><small>01 / MEMORY</small></div>
-          <div class="game-details"><span class="game-type">BRAIN TRAINING</span><h3>Memory Matrix</h3><p>Find matching pairs and test your memory.</p><button onclick="openGame('memory')">PLAY GAME <b>↗</b></button></div>
-        </article>
-        <article class="game-card" data-game="reaction">
-          <div class="game-art art-blue"><span>⚡</span><small>02 / REFLEX</small></div>
-          <div class="game-details"><span class="game-type">SPEED CHALLENGE</span><h3>Speed Reactor</h3><p>React quickly when the signal turns green.</p><button onclick="openGame('reaction')">PLAY GAME <b>↗</b></button></div>
-        </article>
-        <article class="game-card" data-game="quiz">
-          <div class="game-art art-pink"><span>?</span><small>03 / KNOWLEDGE</small></div>
-          <div class="game-details"><span class="game-type">BRAIN BATTLE</span><h3>Quiz Galaxy</h3><p>Answer questions and collect your points.</p><button onclick="openGame('quiz')">PLAY GAME <b>↗</b></button></div>
-        </article>
-        <article class="game-card" data-game="tictactoe">
-          <div class="game-art art-cyan"><span>✕ ○</span><small>04 / STRATEGY</small></div>
-          <div class="game-details"><span class="game-type">STRATEGY GAME</span><h3>Tic Tac Toe</h3><p>Challenge a friend on the same device.</p><button onclick="openGame('tictactoe')">PLAY GAME <b>↗</b></button></div>
-        </article>
-        <article class="game-card" data-game="2048">
-          <div class="game-art art-orange"><span>2048</span><small>05 / PUZZLE</small></div>
-          <div class="game-details"><span class="game-type">LOGIC PUZZLE</span><h3>Neon 2048</h3><p>Merge numbers and reach the target tile.</p><button onclick="openGame('2048')">PLAY GAME <b>↗</b></button></div>
-        </article>
-        <article class="game-card" data-game="snake">
-          <div class="game-art art-green"><span>〰</span><small>06 / ARCADE</small></div>
-          <div class="game-details"><span class="game-type">CLASSIC ARCADE</span><h3>Neon Snake</h3><p>Collect energy and grow your snake.</p><button onclick="openGame('snake')">PLAY GAME <b>↗</b></button></div>
-        </article>
+        <article class="game-card"><div class="game-art art-purple"><span>◈</span><small>01 / MEMORY</small></div><div class="game-details"><span class="game-type">BRAIN TRAINING</span><h3>Memory Matrix</h3><p>Find matching pairs and test your memory.</p><button onclick="openGame('memory')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-blue"><span>⚡</span><small>02 / REFLEX</small></div><div class="game-details"><span class="game-type">SPEED CHALLENGE</span><h3>Speed Reactor</h3><p>React quickly when the signal turns green.</p><button onclick="openGame('reaction')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-pink"><span>?</span><small>03 / KNOWLEDGE</small></div><div class="game-details"><span class="game-type">BRAIN BATTLE</span><h3>Quiz Galaxy</h3><p>Answer questions and collect your points.</p><button onclick="openGame('quiz')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-cyan"><span>✕ ○</span><small>04 / STRATEGY</small></div><div class="game-details"><span class="game-type">STRATEGY GAME</span><h3>Tic Tac Toe</h3><p>Challenge a friend on the same device.</p><button onclick="openGame('tictactoe')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-orange"><span>2048</span><small>05 / PUZZLE</small></div><div class="game-details"><span class="game-type">LOGIC PUZZLE</span><h3>Neon 2048</h3><p>Merge numbers and reach the target tile.</p><button onclick="openGame('2048')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-green"><span>〰</span><small>06 / ARCADE</small></div><div class="game-details"><span class="game-type">CLASSIC ARCADE</span><h3>Neon Snake</h3><p>Collect energy and grow your snake.</p><button onclick="openGame('snake')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-blue"><span>🚀</span><small>07 / SPACE</small></div><div class="game-details"><span class="game-type">SPACE ARCADE</span><h3>Space Invaders</h3><p>Gerakkan pesawat dan tembak target neon.</p><button onclick="openGame('space')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-purple"><span>🎨</span><small>08 / MEMORY</small></div><div class="game-details"><span class="game-type">MEMORY CHALLENGE</span><h3>Color Sequence</h3><p>Ingat dan ulangi urutan warna.</p><button onclick="openGame('color')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-orange"><span>▦</span><small>09 / BLOCKS</small></div><div class="game-details"><span class="game-type">PUZZLE ARCADE</span><h3>Block Drop</h3><p>Susun balok dan bersihkan baris.</p><button onclick="openGame('blocks')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-pink"><span>ABC</span><small>10 / WORD</small></div><div class="game-details"><span class="game-type">WORD CHALLENGE</span><h3>Word Scramble</h3><p>Temukan kata dari huruf acak.</p><button onclick="openGame('word')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-green"><span>💥</span><small>11 / ACTION</small></div><div class="game-details"><span class="game-type">SPEED CHALLENGE</span><h3>Pixel Smash</h3><p>Kejar target sebelum waktu habis.</p><button onclick="openGame('smash')">PLAY GAME <b>↗</b></button></div></article>
+        <article class="game-card"><div class="game-art art-cyan"><span>⌘</span><small>12 / MAZE</small></div><div class="game-details"><span class="game-type">ADVENTURE PUZZLE</span><h3>Maze Runner</h3><p>Temukan pintu keluar dari labirin.</p><button onclick="openGame('maze')">PLAY GAME <b>↗</b></button></div></article>
       </div>
     </section>
 
@@ -106,10 +89,7 @@
 
     <section class="section leaderboard-section" id="leaderboard">
       <div class="section-title"><div><span class="eyebrow">TOP PLAYERS</span><h2>Hall of <span>Fame.</span></h2><p>Your best scores are saved on this device.</p></div><span class="count-pill">LOCAL RANKING</span></div>
-      <div class="leaderboard-box">
-        <div class="leaderboard-head"><span>RANK</span><span>PLAYER</span><span>GAME</span><span>SCORE</span></div>
-        <div id="leaderboardList"><div class="empty-ranking">No scores yet. Play a game to enter the leaderboard!</div></div>
-      </div>
+      <div class="leaderboard-box"><div class="leaderboard-head"><span>RANK</span><span>PLAYER</span><span>GAME</span><span>SCORE</span></div><div id="leaderboardList"><div class="empty-ranking">No scores yet. Play a game to enter the leaderboard!</div></div></div>
     </section>
 
     <section class="section achievement-section" id="achievements">
@@ -119,7 +99,6 @@
   </main>
 
   <footer><a class="brand" href="#home"><span class="brand-icon">Q</span> Q-PLAY <b>GAMES</b></a><p>PLAY • CHALLENGE • LEVEL UP</p><small>© 2027 Q-PLAY GAMES. Made for fun.</small></footer>
-
   <script src="script.js"></script>
 </body>
 </html>
