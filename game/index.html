@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090817">
+  <title>Q-PLAY GAMES | Play Beyond Limits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <nav class="navbar">
+    <a class="brand" href="#home"><span class="brand-icon">Q</span> Q-PLAY <b>GAMES</b></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#achievements">Achievements</a>
+    </div>
+    <button class="sound-toggle" id="soundToggle">♫ SOUND ON</button>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow"><i></i> YOUR NEXT LEVEL STARTS HERE</span>
+      <h1>PLAY MORE.<br><span>BE LEGENDARY.</span></h1>
+      <p>Enter the Q-PLAY universe. Challenge your mind, beat your high score, and unlock your next achievement.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#games">EXPLORE GAMES ↗</a>
+        <a class="secondary-btn" href="#leaderboard">VIEW RANKING</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>06</strong><small>ARCADE GAMES</small></div>
+        <div><strong id="heroLevel">01</strong><small>YOUR LEVEL</small></div>
+        <div><strong id="heroPoints">0</strong><small>TOTAL XP</small></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit orbit-a"></div>
+      <div class="orbit orbit-b"></div>
+      <div class="core"><span>Q</span><small>PLAY SYSTEM</small></div>
+      <div class="float-tag tag-a">✦ LEVEL UP</div>
+      <div class="float-tag tag-b">◈ GAME ON</div>
+      <div class="float-tag tag-c">XP + 100</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="player-panel">
+      <div class="player-info">
+        <div class="avatar">Q</div>
+        <div><small>PLAYER PROFILE</small><h3 id="playerName">PLAYER ONE</h3><span id="levelLabel">Level 1 • Beginner</span></div>
+      </div>
+      <div class="xp-area">
+        <div class="xp-label"><span>EXPERIENCE POINTS</span><b id="xpText">0 / 100 XP</b></div>
+        <div class="xp-track"><div id="xpBar"></div></div>
+      </div>
+      <div class="total-score"><small>TOTAL XP</small><strong id="totalXP">0</strong></div>
+    </section>
+
+    <section class="games-section section" id="games">
+      <div class="section-title">
+        <div><span class="eyebrow">SELECT YOUR MISSION</span><h2>Explore <span>Games.</span></h2><p>Six challenges. One player. Your journey begins now.</p></div>
+        <span class="count-pill">06 GAMES AVAILABLE</span>
+      </div>
+      <div class="game-grid">
+        <article class="game-card" data-game="memory">
+          <div class="game-art art-purple"><span>◈</span><small>01 / MEMORY</small></div>
+          <div class="game-details"><span class="game-type">BRAIN TRAINING</span><h3>Memory Matrix</h3><p>Find matching pairs and test your memory.</p><button onclick="openGame('memory')">PLAY GAME <b>↗</b></button></div>
+        </article>
+        <article class="game-card" data-game="reaction">
+          <div class="game-art art-blue"><span>⚡</span><small>02 / REFLEX</small></div>
+          <div class="game-details"><span class="game-type">SPEED CHALLENGE</span><h3>Speed Reactor</h3><p>React quickly when the signal turns green.</p><button onclick="openGame('reaction')">PLAY GAME <b>↗</b></button></div>
+        </article>
+        <article class="game-card" data-game="quiz">
+          <div class="game-art art-pink"><span>?</span><small>03 / KNOWLEDGE</small></div>
+          <div class="game-details"><span class="game-type">BRAIN BATTLE</span><h3>Quiz Galaxy</h3><p>Answer questions and collect your points.</p><button onclick="openGame('quiz')">PLAY GAME <b>↗</b></button></div>
+        </article>
+        <article class="game-card" data-game="tictactoe">
+          <div class="game-art art-cyan"><span>✕ ○</span><small>04 / STRATEGY</small></div>
+          <div class="game-details"><span class="game-type">STRATEGY GAME</span><h3>Tic Tac Toe</h3><p>Challenge a friend on the same device.</p><button onclick="openGame('tictactoe')">PLAY GAME <b>↗</b></button></div>
+        </article>
+        <article class="game-card" data-game="2048">
+          <div class="game-art art-orange"><span>2048</span><small>05 / PUZZLE</small></div>
+          <div class="game-details"><span class="game-type">LOGIC PUZZLE</span><h3>Neon 2048</h3><p>Merge numbers and reach the target tile.</p><button onclick="openGame('2048')">PLAY GAME <b>↗</b></button></div>
+        </article>
+        <article class="game-card" data-game="snake">
+          <div class="game-art art-green"><span>〰</span><small>06 / ARCADE</small></div>
+          <div class="game-details"><span class="game-type">CLASSIC ARCADE</span><h3>Neon Snake</h3><p>Collect energy and grow your snake.</p><button onclick="openGame('snake')">PLAY GAME <b>↗</b></button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="play-section section" id="play">
+      <div class="section-title play-heading">
+        <div><span class="eyebrow">LIVE GAME SESSION</span><h2 id="gameTitle">Game <span>Station.</span></h2><p id="gameSubtitle">Choose a game to begin your mission.</p></div>
+        <button class="secondary-btn" onclick="closeGame()">← BACK TO ARCADE</button>
+      </div>
+      <div class="game-container" id="gameContainer">
+        <div class="empty-state"><div class="empty-icon">🎮</div><h3>Ready Player One?</h3><p>Select one of the games above and start collecting XP.</p></div>
+      </div>
+    </section>
+
+    <section class="section leaderboard-section" id="leaderboard">
+      <div class="section-title"><div><span class="eyebrow">TOP PLAYERS</span><h2>Hall of <span>Fame.</span></h2><p>Your best scores are saved on this device.</p></div><span class="count-pill">LOCAL RANKING</span></div>
+      <div class="leaderboard-box">
+        <div class="leaderboard-head"><span>RANK</span><span>PLAYER</span><span>GAME</span><span>SCORE</span></div>
+        <div id="leaderboardList"><div class="empty-ranking">No scores yet. Play a game to enter the leaderboard!</div></div>
+      </div>
+    </section>
+
+    <section class="section achievement-section" id="achievements">
+      <div class="section-title"><div><span class="eyebrow">YOUR MILESTONES</span><h2>Unlock <span>Achievements.</span></h2><p>Keep playing to collect all badges.</p></div></div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-icon">Q</span> Q-PLAY <b>GAMES</b></a><p>PLAY • CHALLENGE • LEVEL UP</p><small>© 2027 Q-PLAY GAMES. Made for fun.</small></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
